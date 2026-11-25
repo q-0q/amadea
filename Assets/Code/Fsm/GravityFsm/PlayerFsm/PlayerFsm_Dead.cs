@@ -38,7 +38,7 @@ public partial class PlayerFsm
                 FMODUnity.RuntimeManager.PlayOneShot(deathFmodEvent);
                 Time.timeScale = 1f;
                 YVelocity = 0;
-
+                
                 Shader.SetGlobalColor("_PlayerTintColor", Color.white);
                 Animator.StartPlayback();
                 Animator.enabled = false;
@@ -167,6 +167,8 @@ public partial class PlayerFsm
                     var d = 1f;
                     while (t < d)
                     {
+                        Shader.SetGlobalColor("_PlayerTintColor", Color.white);
+
                         Shader.SetGlobalFloat("_PlayerTintWeight", 1f - Util.SmoothLerp01(t / d));
                         t += Time.deltaTime;
                         yield return null;

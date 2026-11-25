@@ -157,6 +157,7 @@ public class BellController : MonoBehaviour
                 talisman.destination = talismanPosition.position;
                 talisman.bell = this;
                 talisman.rotationOffset = (float)i / _talismanPositions.Count;
+                print(talisman.rotationOffset);
                 i++;
                 
                 if (SaveSystem.GetPersistentEventCompleted(talisman.GetPersistentEvent()))

@@ -99,6 +99,9 @@ public class BellDoorController : MonoBehaviour
             _lightObjects[i].transform.Find("Mesh").Find("Halo").GetComponent<Renderer>().material.SetFloat("_Weight", weight);
         }
         
+        if (playerBellCount == 3) _interactable.SetEnabled(true);
+
+        
     }
 
     // Update is called once per frame
@@ -146,6 +149,7 @@ public class BellDoorController : MonoBehaviour
             yield return new WaitForSeconds(0.25f);
             FMODUnity.RuntimeManager.PlayOneShotAttached(FMODUnity.RuntimeManager.PathToEventReference(_openEventPath), gameObject);
             yield return new WaitForSeconds(0.25f);
+            PlayerCinemachineFreeLook.Singleton.OnPlayerCinemachineFreeLookScript(-transform.forward, 0.5f, 0.55f);
             var vibrator = transform.Find("bell-door").Find("BellDoorArmature");
             vibrator.DOShakePosition(0.75f, 0.2f, 25);
             Util.ReplaceAnimatorTrigger(_animator, "Open");

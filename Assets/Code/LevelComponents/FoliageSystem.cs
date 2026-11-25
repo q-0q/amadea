@@ -131,7 +131,7 @@ public class FoliageSystem : MonoBehaviour
         
         // from now on, keep piercing if we fail placement
         keepPiercing = true;
-        newWorldOrigin = hit.point - (Vector3.up * 0.1f);
+        newWorldOrigin = hit.point + (rayDirection.normalized * 0.1f);
         
         // if it's too steep, dont place
         if (Vector3.Angle(hit.normal, -rayDirection) > maxSlope) return;
@@ -160,7 +160,7 @@ public class FoliageSystem : MonoBehaviour
 
         float scale = Random.Range(scaleRange.x, scaleRange.y);
         Vector3 position = hit.point;
-        position += Vector3.up * yOffset;
+        position += -rayDirection * yOffset;
             
         matrices.Add(Matrix4x4.TRS(
             position,

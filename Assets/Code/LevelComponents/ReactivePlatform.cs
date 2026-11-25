@@ -58,6 +58,8 @@ public class ReactivePlatform : MonoBehaviour
     private Quaternion initialLocalRotation;
     public float BobOffset = 0;
     public float BobStrength = 1f;
+    
+    public static event Action<Transform, Vector3, Quaternion> OnMoved;
 
     private void Awake()
     {
@@ -74,6 +76,9 @@ public class ReactivePlatform : MonoBehaviour
     private void Update()
     {
         float dt = Time.deltaTime;
+        
+        var startPosition = transform.position;
+        var startRotation = transform.rotation;
 
         // 1. Translational Spring (Hooke's Law + Damping)
         Vector3 springForce = -linearStiffness * positionOffset;
@@ -94,6 +99,11 @@ public class ReactivePlatform : MonoBehaviour
         // Apply transforms relative to initial state
         transform.localPosition = initialLocalPosition + positionOffset + Vector3.up * (Mathf.Sin(Time.time * 2f + BobOffset) * 0.5f * BobStrength);
         transform.localRotation = initialLocalRotation * Quaternion.Euler(rotationOffsetEuler);
+        
+        
+        var positionDelta = transform.position - startPosition;
+        var rotationDelta = transform.rotation * Quaternion.Inverse(startRotation);
+        OnMoved?.Invoke(transform, positionDelta, rotationDelta);
     }
 
     private void ApplyImpact(Vector3 force, Vector3 impactPosition, float delay = 0f)

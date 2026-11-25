@@ -62,6 +62,33 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/_Tests/MovPlat2.unity
     guid: 38d08783d225147119c41cdb5b77a75e
+  - enabled: 1
+    path: Assets/Scenes/Production/16-VolcanoOuter.unity
+    guid: c167e1789cad9438baa90462e7742a6f
+  - enabled: 1
+    path: Assets/Scenes/Production/17-VolcanoInner.unity
+    guid: a572ad768db044965baacff6b08ebfc0
+  - enabled: 1
+    path: Assets/Scenes/Production/18-VolcanoDream.unity
+    guid: d20b2a4e7340940dbb9aa31bb4f5e945
+  - enabled: 1
+    path: Assets/Scenes/Production/20-ManaSea.unity
+    guid: e03ce0bb10c48424da60199b94b3ed61
+  - enabled: 1
+    path: Assets/Scenes/Production/21-ManaSeaDream.unity
+    guid: 2ebfe10b853bd482a9955f60244a776d
+  - enabled: 1
+    path: Assets/Scenes/Production/22-SwampIntro.unity
+    guid: 41c5d292ffe3a4965b2074f06b756643
+  - enabled: 1
+    path: Assets/Scenes/Production/23-SwampMain.unity
+    guid: ee688e70270e44a5f9576a77a44d69a4
+  - enabled: 1
+    path: Assets/Scenes/Production/24-SwampDream.unity
+    guid: 7669062f928ec4fe2b8e53a7ff9f58d0
+  - enabled: 1
+    path: Assets/Scenes/Production/25-Summit.unity
+    guid: deb01dcc72678474581cbc932a0b1e57
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: c9658cb7b2ceb41c0827874ffd84da86,
       type: 3}

@@ -73,11 +73,13 @@ public  abstract partial class GravityFsm : Fsm
     {
         MovingPlatform.OnMoved += OnParentTransformMoved;
         Elevator.OnMoved += OnParentTransformMoved;
+        ReactivePlatform.OnMoved += OnParentTransformMoved;
     }
 
     protected virtual void OnDisable()
     {
         MovingPlatform.OnMoved -= OnParentTransformMoved;
         Elevator.OnMoved -= OnParentTransformMoved;
+        ReactivePlatform.OnMoved -= OnParentTransformMoved;
     }
 }

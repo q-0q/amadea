@@ -925,6 +925,11 @@ public partial class PlayerFsm
                 if (parentMaterialName.Contains("Light")) fmodMaterialLabel = "Glass";
                 FMODUnity.RuntimeManager.StudioSystem.setParameterByNameWithLabel("PlayerFootstepMaterial", fmodMaterialLabel);
                 FMODUnity.RuntimeManager.PlayOneShotAttached(footstepFmodEvent, gameObject);
+
+                if (parentTransform.TryGetComponent(out PlayerSizzleCollider _))
+                {
+                    FMODUnity.RuntimeManager.PlayOneShotAttached("event:/SizzleFootstep", gameObject);
+                }
                 
                 yield break;
             }
