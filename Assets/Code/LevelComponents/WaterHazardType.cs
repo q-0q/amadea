@@ -7,6 +7,7 @@ public class WaterHazardType : MonoBehaviour
         InstantDrown,
         Freeze,
         None,
+        Lava,
     }
 
     public Type type;

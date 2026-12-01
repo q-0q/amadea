@@ -33,6 +33,8 @@ public class PlayerSizzleCollider : MonoBehaviour
         var w = 0f;
         var color = Color.white;
 
+        if (!_isPlayerParented) return;
+        
         if (PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.Dead) ||
             PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.Dying) ||
             PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.Respawn))
@@ -104,6 +106,8 @@ public class PlayerSizzleCollider : MonoBehaviour
             _isPlayerParented = false;
             _eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
             _timeSinceSizzleStarted = 0f;
+            Shader.SetGlobalColor("_PlayerTintColor", Color.white);
+            Shader.SetGlobalFloat("_PlayerTintWeight", 0f);
             return;
         };
         if (!t.IsChildOf(transform))
@@ -111,6 +115,8 @@ public class PlayerSizzleCollider : MonoBehaviour
             _isPlayerParented = false;
             _eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
             _timeSinceSizzleStarted = 0f;
+            Shader.SetGlobalColor("_PlayerTintColor", Color.white);
+            Shader.SetGlobalFloat("_PlayerTintWeight", 0f);
             return;
         }
         

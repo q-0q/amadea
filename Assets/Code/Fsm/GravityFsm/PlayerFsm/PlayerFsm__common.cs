@@ -594,10 +594,9 @@ public partial class PlayerFsm
         Vector2 v2 = mouseScreenPosition - screenCenter;
         return Quaternion.Euler(0, _camera.transform.rotation.eulerAngles.y, 0) * new Vector3(v2.x, 0, v2.y).normalized;
     }
-    
 
-    
-    private float ComputeMomentumWeight()
+
+    public float ComputeMomentumWeight()
     {
         return Mathf.InverseLerp(0, MaxMomentum, _momentum);
     }
@@ -1377,6 +1376,7 @@ public partial class PlayerFsm
             
             if (!Physics.Raycast(origin, GetDownVector(), out var hit, maxDistance, Fsm.GetEnvironmentalLayermask(), QueryTriggerInteraction.Ignore)) return;
             if (hit.transform.TryGetComponent(out PlayerDeathGround _)) return;
+            if (hit.transform.TryGetComponent(out PlayerSizzleCollider _)) return;
             Debug.DrawRay(origin, GetDownVector() * maxDistance, Color.red);
         }
 

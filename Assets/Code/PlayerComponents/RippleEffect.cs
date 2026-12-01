@@ -234,6 +234,7 @@ public class RippleEffect : MonoBehaviour
         PlayerFsm.OnPlayerRippleGenerated += AddRipple;
         PlayerSplashParticles.OnPlayerSplashParticleTriggerEnter += AddRipple;
         PlayerFsm.OnPlayerWakeGenerated += AddWake;
+        VolcanoProjectile.OnRipple += AddRipple;
     }
 
     private void OnDisable()
@@ -241,6 +242,7 @@ public class RippleEffect : MonoBehaviour
         PlayerFsm.OnPlayerRippleGenerated -= AddRipple;
         PlayerSplashParticles.OnPlayerSplashParticleTriggerEnter -= AddRipple;
         PlayerFsm.OnPlayerWakeGenerated -= AddWake;
+        VolcanoProjectile.OnRipple -= AddRipple;
     }
     
     

@@ -129585,7 +129585,7 @@ PrefabInstance:
     - target: {fileID: -9196835485554784768, guid: 8394bc3bc5a9c4614b4127f027f41f95,
         type: 3}
       propertyPath: m_FollowOffset.z
-      value: -3
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: -9196835485554784768, guid: 8394bc3bc5a9c4614b4127f027f41f95,
         type: 3}
@@ -129605,7 +129605,7 @@ PrefabInstance:
     - target: {fileID: -8331549341424139611, guid: 8394bc3bc5a9c4614b4127f027f41f95,
         type: 3}
       propertyPath: m_FollowOffset.z
-      value: -3
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: -8331549341424139611, guid: 8394bc3bc5a9c4614b4127f027f41f95,
         type: 3}
@@ -129681,6 +129681,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_YAxis.Value
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1464925756424002724, guid: 8394bc3bc5a9c4614b4127f027f41f95,
+        type: 3}
+      propertyPath: m_Orbits.Array.data[0].m_Radius
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 1464925756424002724, guid: 8394bc3bc5a9c4614b4127f027f41f95,
         type: 3}
@@ -129780,7 +129785,7 @@ PrefabInstance:
     - target: {fileID: 7098938747367001269, guid: 8394bc3bc5a9c4614b4127f027f41f95,
         type: 3}
       propertyPath: m_FollowOffset.z
-      value: -3
+      value: -4
       objectReference: {fileID: 0}
     - target: {fileID: 7098938747367001269, guid: 8394bc3bc5a9c4614b4127f027f41f95,
         type: 3}

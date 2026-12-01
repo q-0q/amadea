@@ -9,6 +9,8 @@ using Wasp;
 public partial class PlayerFsm
 {
 
+    private bool _lavaKillCoroutineActive = false;
+
     private void SwimOnUpdate()
     {
         if (_playerInput.actions["Sprint"].IsPressed()) isSprinting = true;
@@ -123,6 +125,23 @@ public partial class PlayerFsm
                 _previousWallrunSide = FlankType.None;
                 _currentFlankType = FlankType.None;
                 currentRopeSwing = null;
+                
+                
+                if (SwimRaycast(out var swimRaycastParam))
+                {
+                    var h = swimRaycastParam.WaterHazardType;
+                    if (h == WaterHazardType.Type.Lava && !_lavaKillCoroutineActive) StartCoroutine(LavaKillCoroutine());
+                }
+
+
+                IEnumerator LavaKillCoroutine()
+                {
+                    _lavaKillCoroutineActive = true;
+                    yield return new WaitForSeconds(0.05f);
+                    InvokePlayerDeath();
+                    _lavaKillCoroutineActive = false;
+                }
+                
             });
         
         Machine.Configure(PlayerFsmState.SwimSurfaceRise)
@@ -213,6 +232,7 @@ public partial class PlayerFsm
             };
             if (hazard.type == WaterHazardType.Type.InstantDrown) return WaterHazardType.Type.InstantDrown;
             if (hazard.type == WaterHazardType.Type.Freeze) return WaterHazardType.Type.Freeze;
+            if (hazard.type == WaterHazardType.Type.Lava) return WaterHazardType.Type.Lava;
 
             return WaterHazardType.Type.None;
         }
