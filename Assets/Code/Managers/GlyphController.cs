@@ -144,12 +144,50 @@ public class GlyphController : MonoBehaviour
             {
                 displayId = "04",
                 previousNode = "icy-canals-split-1",
+                writeAdditionalKeys = new List<string>() { "float1-split-0", "float1-split-1"},
                 mapSplineId = 2,
                 mapSplineStartT = 0.6f,
                 mapSplineEndT = 1f,
                 contributeToCount = true,
                 isEndCap = false
                 
+            } 
+        },
+        
+        { "float1-split-0", new TerminalData()
+            {
+                displayId = "04",
+                previousNode = "float1",
+                mapSplineId = 3,
+                mapSplineStartT = 0f,
+                mapSplineEndT = 0.2f,
+                contributeToCount = false,
+                isEndCap = false
+            } 
+        },
+        
+        { "float1-split-1", new TerminalData()
+            {
+                displayId = "04",
+                previousNode = "float1",
+                mapSplineId = 5,
+                mapSplineStartT = 0f,
+                mapSplineEndT = 0.4f,
+                contributeToCount = false,
+                isEndCap = false
+            } 
+        },
+        
+        { "volcano-outer", new TerminalData()
+            {
+                displayId = "05",
+                previousNode = "float1-split-1",
+                loreDialogue = new List<string>() { "Volcanic activity here on the northwest branch may impede the system's health.", "The ambient heat alone is intense enough to break down leyline connectivity, as well as falling debris posing a physical kinetic threat.", "Despite the dangers, the line here is necessary. Full network coverage demands signal reaches the magma core." },
+                mapSplineId = 5,
+                mapSplineStartT = 0.4f,
+                mapSplineEndT = 0.8f,
+                contributeToCount = true,
+                isEndCap = false
             } 
         }
     };
