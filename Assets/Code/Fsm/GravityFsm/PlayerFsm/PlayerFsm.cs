@@ -159,6 +159,9 @@ public partial class PlayerFsm : GravityFsm
         public static int FaceCurrentInteractable;
 
         public static int GravityGunTravel;
+        
+        
+        public static int JetskiRide;
 
 
 
@@ -759,6 +762,11 @@ public partial class PlayerFsm : GravityFsm
         if (Machine.IsInState(PlayerFsmState.GravityGunTravel))
         {
             GravityGunTravelOnUpdate();
+        }
+        
+        if (Machine.IsInState(PlayerFsmState.JetskiRide))
+        {
+            JetskiRideOnUpdate();
         }
 
 

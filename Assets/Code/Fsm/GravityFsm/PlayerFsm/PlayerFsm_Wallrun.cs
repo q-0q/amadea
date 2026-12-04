@@ -21,7 +21,6 @@ public partial class PlayerFsm
     {
         Machine.Configure(PlayerFsmState.Wallrun)
             .SubstateOf(GravityFsmState.Aerial)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             .SubstateOf(PlayerFsmState.PitonInteractable)
             .SubstateOf(PlayerFsmState.RopeSwingInteractable)
             .SubstateOf(PlayerFsmState.MinorLeylineInteractable)

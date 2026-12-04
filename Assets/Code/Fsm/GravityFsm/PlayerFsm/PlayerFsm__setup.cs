@@ -65,6 +65,7 @@ public partial class PlayerFsm
         MinorLeylineConfigure();
         TrickConfigure();
         GravityGunConfigure();
+        JetskiConfigure();
     }
 
     public override void SetupStateMaps()
@@ -201,6 +202,7 @@ public partial class PlayerFsm
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.RotationDaisInteract, "DaisInteract");
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.ChestInteract, "DaisInteract");
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.GenericInteract, "DaisInteract");
+        StateMapConfig.AnimationTrigger.Add(PlayerFsmState.JetskiRide, "JetskiRide");
         
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.Tinsica, "Tinsica");
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.TinsicaJump, "TinsicaJump");

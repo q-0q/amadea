@@ -25,6 +25,7 @@ public partial class PlayerFsm
 
     private void FaceCurrentInteractableOnUpdate()
     {
+        if (currentInteractable == null) return;
         var lookAt = currentInteractable.transform;
         var rotationTarget = lookAt.position - transform.position;
         rotationTarget = Vector3.ProjectOnPlane(rotationTarget, GetUpVector());
@@ -60,7 +61,6 @@ public partial class PlayerFsm
             .Permit(PlayerFsmTrigger.ArriveAtWalkToPositionTarget, PlayerFsmState.Travel);
 
         Machine.Configure(PlayerFsmState.Travel)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             .SubstateOf(GravityFsmState.IgnoreCollisionMoveClipping)
             .SubstateOf(GravityFsmState.IgnoreDepenetration);
 

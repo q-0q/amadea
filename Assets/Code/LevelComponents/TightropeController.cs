@@ -35,7 +35,7 @@ public class TightropeController : MonoBehaviour
         
         ConfigureCapsuleBetweenPoints(_capsuleCollider, transform.position, end.transform.position, CheckCapsuleRadius);
         
-        if (currentSpringCollider != null && currentSpringCollider.owner.parentTransform == currentSpringCollider.transform && currentSpringCollider.owner.Machine.IsInState(GravityFsm.GravityFsmState.RespectParentTransform))
+        if (currentSpringCollider != null && currentSpringCollider.owner.parentTransform == currentSpringCollider.transform)
         {
             var offsetV = currentSpringCollider.owner.StateMapConfig.TightropeLineOffset.Get(currentSpringCollider.owner);
             var offset = currentSpringCollider.owner.transform.rotation * offsetV;

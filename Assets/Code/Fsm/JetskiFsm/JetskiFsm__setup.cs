@@ -10,7 +10,23 @@ public partial class JetskiFsm
     public override void SetupMachine()
     {
         base.SetupMachine();
+
+        Machine.Configure(JetskiFsmState.Idle)
+            .Permit(JetskiFsmTrigger.Interacted, JetskiFsmState.Skim)
+            .OnEntry(_ =>
+            {
+                _velocity = Vector3.zero;
+            });
         
+        Machine.Configure(JetskiFsmState.Skim)
+            .Permit(JetskiFsmTrigger.Interacted, JetskiFsmState.Idle)
+            .Permit(JetskiFsmTrigger.PlayerNullParent, JetskiFsmState.Idle)
+            .OnEntry(_ =>
+            {
+                PlayerFsm.Singleton.SetParentTransform(transform);
+                // PlayerFsm.Singleton.transform.position = transform.TransformPoint(0f, 4.5f, 0f);
+                PlayerFsm.Singleton.Machine.Jump(PlayerFsm.PlayerFsmState.JetskiRide);
+            });
 
     }
     

@@ -17,7 +17,6 @@ public partial class PlayerFsm
                 _ => YVelocity > MediumVaultHangMinimumYVelocity, 1)
             .PermitIf(PlayerFsmTrigger.FaceLedge, PlayerFsmState.MediumVaultHang,
                 _ => YVelocity > MediumVaultHangMinimumYVelocity, 1)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             .SubstateOf(PlayerFsmState.PitonInteractable)
             .SubstateOf(PlayerFsmState.RopeSwingInteractable)
             .SubstateOf(PlayerFsmState.MinorLeylineInteractable)

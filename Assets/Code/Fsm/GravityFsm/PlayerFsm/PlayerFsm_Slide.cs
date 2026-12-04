@@ -100,7 +100,6 @@ public partial class PlayerFsm
     {
         Machine.Configure(PlayerFsmState.Slide)
             .SubstateOf(GravityFsmState.Aerial)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             .SubstateOf(PlayerFsmState.PitonInteractable)
             
             .PermitIf(GravityFsmTrigger.StartFrameGrounded, PlayerFsmState.Landsquat,

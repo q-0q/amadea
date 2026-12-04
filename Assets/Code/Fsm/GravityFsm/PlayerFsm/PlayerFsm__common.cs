@@ -1586,6 +1586,22 @@ public partial class PlayerFsm
         if (!parentTransform.IsChildOf(t) && t != parentTransform) return;
         _currentLedgePosition += positionDelta;
         
+        
+        Vector3 ledgeOffset = _currentLedgePosition - parentTransform.position;
+        ledgeOffset = rotationDelta * ledgeOffset;
+        Vector3 ledgeRotationMove = (parentTransform.position + ledgeOffset) - _currentLedgePosition;
+        _currentLedgePosition += ledgeRotationMove;
+        
+        
+        
+        
+        
+
+        if (Machine.IsInState(PlayerFsmState.JetskiRide))
+        {
+            transform.rotation = Quaternion.LookRotation(parentTransform.forward, parentTransform.up);
+        }
+        
         OnPlayerParentTransformMoved?.Invoke(positionDelta);
     }
 }

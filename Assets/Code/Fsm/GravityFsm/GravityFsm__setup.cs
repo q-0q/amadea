@@ -5,7 +5,6 @@ public abstract partial class GravityFsm
         base.SetupMachine();
         AerialConfigure();
         GroundedConfigure();
-        RespectParentTransformConfigure();
         IgnoreDepenetrationConfigure();
     }
 
@@ -16,6 +15,5 @@ public abstract partial class GravityFsm
         StateMapConfig.IsAbstract.Add(GravityFsmState.Grounded, true);
         StateMapConfig.IsAbstract.Add(GravityFsmState.Aerial, true);
         StateMapConfig.IsAbstract.Add(GravityFsmState.DontApplyYVelocity, true);
-        StateMapConfig.IsAbstract.Add(GravityFsmState.RespectParentTransform, true);
     }
 }

@@ -30,7 +30,6 @@ public partial class PlayerFsm
             .SubstateOf(GravityFsmState.Aerial)
             .SubstateOf(PlayerFsmState.ForceWallRotation)
             .SubstateOf(GravityFsmState.DontApplyYVelocity)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             .SubstateOf(GravityFsmState.IgnoreDepenetration)
             .Permit(FsmTrigger.Timeout, PlayerFsmState.FallAfterPitonHoming)
             .PermitIf(PlayerFsmTrigger.Jump, PlayerFsmState.PitonFlipsquat, _ => TimeInCurrentState() > 0.25f)
@@ -57,13 +56,11 @@ public partial class PlayerFsm
         Machine.Configure(PlayerFsmState.Pitonsquat)
             .SubstateOf(GravityFsmState.Aerial)
             .SubstateOf(GravityFsmState.DontApplyYVelocity)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             .Permit(PlayerFsmTrigger.Jump, PlayerFsmState.PitonFlipsquat)
             .Permit(FsmTrigger.Timeout, PlayerFsmState.Fall);
 
         Machine.Configure(PlayerFsmState.PitonFlipsquat)
             .SubstateOf(GravityFsmState.DontApplyYVelocity)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             .Permit(FsmTrigger.Timeout, PlayerFsmState.PitonFlip)
             .OnEntry(_ =>
             {

@@ -20,7 +20,6 @@ public partial class PlayerFsm
             .SubstateOf(PlayerFsmState.ForceWallRotation)
             .SubstateOf(GravityFsmState.DontApplyYVelocity)
             // .SubstateOf(GravityFsmState.IgnoreDepenetration)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             // .Permit(PlayerFsmTrigger.VaultHangFarFromLedge, PlayerFsmState.Fall)
             .Permit(FsmTrigger.Timeout, PlayerFsmState.SlowVaultFinish)
             .OnEntry(@params =>

@@ -289,30 +289,42 @@ protected Vector3 ComputeCollisionMove(Vector3 desiredMove, float yModifier = 1f
     }
 
     
-    protected virtual void OnParentTransformMoved(Transform t, Vector3 positionDelta, Quaternion rotationDelta)
+protected virtual void OnParentTransformMoved(Transform t, Vector3 positionDelta, Quaternion rotationDelta)
     {
-        if(t == null) return;
-        if(parentTransform == null) return;
+        if (t == null) return;
+        if (parentTransform == null) return;
         if (!parentTransform.IsChildOf(t) && t != parentTransform) return;
         
+        // 1. Apply linear position delta (with collision handling)
         transform.position += ComputeCollisionMove(positionDelta);
         
+        // 2. Rotate position around the parent transform's pivot
         Vector3 offset = transform.position - parentTransform.position;
         offset = rotationDelta * offset;
         Vector3 rotationMove = (parentTransform.position + offset) - transform.position;
         transform.position += ComputeCollisionMove(rotationMove);
         
-        // Apply only the yaw (rotation around the arbitrary up vector), discarding pitch and roll
+        // 3. Rotate the orientation based on rotationDelta while respecting GetUpVector()
         Vector3 up = GetUpVector();
-        Vector3 forward = rotationDelta * transform.forward;
-        forward = Vector3.ProjectOnPlane(forward, up); // Replaces forward.y = 0;
+        
+        // Compound the rotation delta with the current transform rotation
+        Quaternion targetRotation = rotationDelta * transform.rotation;
+        Vector3 forward = targetRotation * Vector3.forward;
+        forward = Vector3.ProjectOnPlane(forward, up);
         
         if (forward.sqrMagnitude > 0.0001f)
         {
             transform.rotation = Quaternion.LookRotation(forward.normalized, up);
         }
-        
-        
+        else
+        {
+            // Fallback to previous forward vector if the projected vector collapses
+            Vector3 fallbackForward = Vector3.ProjectOnPlane(transform.forward, up);
+            if (fallbackForward.sqrMagnitude > 0.0001f)
+            {
+                transform.rotation = Quaternion.LookRotation(fallbackForward.normalized, up);
+            }
+        }
     }
 
     public void SetParentTransform(Transform t)

@@ -58,7 +58,7 @@ public class DuneController : MonoBehaviour
         var time = Time.time;
         float h0 = GetHeight(worldPos, time);
         
-        float eps = 0.1f;
+        float eps = 0.01f;
         float hx = GetHeight(worldPos + new Vector2(eps, 0f), time);
         float hz = GetHeight(worldPos + new Vector2(0f, eps), time);
         

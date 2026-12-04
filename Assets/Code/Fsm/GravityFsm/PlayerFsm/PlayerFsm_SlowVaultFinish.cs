@@ -30,7 +30,6 @@ public partial class PlayerFsm
             .SubstateOf(PlayerFsmState.ForceWallRotation)
             .SubstateOf(GravityFsmState.DontApplyYVelocity)
             .SubstateOf(PlayerFsmState.TinsicaUsable)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             // .SubstateOf(GravityFsmState.IgnoreDepenetration)
             .Permit(FsmTrigger.Timeout, PlayerFsmState.Idle)
             .PermitIf(FsmTrigger.Timeout, PlayerFsmState.GroundMove, _ =>

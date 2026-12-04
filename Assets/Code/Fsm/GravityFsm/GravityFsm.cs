@@ -10,7 +10,6 @@ public  abstract partial class GravityFsm : Fsm
         public static int Aerial;
         public static int DontApplyYVelocity;
         public static int DontLoseYVelocity;
-        public static int RespectParentTransform;
         public static int IgnoreDepenetration;
         public static int IgnoreCollisionMoveClipping;
         public static int IgnoreVerticalDepenetration;
@@ -42,16 +41,6 @@ public  abstract partial class GravityFsm : Fsm
     {
         base.OnUpdate();
         
-
-        
-        if (Machine.IsInState(GravityFsmState.RespectParentTransform))
-        {
-            RespectParentTransformOnUpdate();
-        }
-        else
-        {
-            SetParentTransform(null);
-        }
         
         if (Machine.IsInState(GravityFsmState.Grounded))
         {
@@ -74,6 +63,7 @@ public  abstract partial class GravityFsm : Fsm
         MovingPlatform.OnMoved += OnParentTransformMoved;
         Elevator.OnMoved += OnParentTransformMoved;
         ReactivePlatform.OnMoved += OnParentTransformMoved;
+        JetskiFsm.OnMoved += OnParentTransformMoved;
     }
 
     protected virtual void OnDisable()
@@ -81,5 +71,6 @@ public  abstract partial class GravityFsm : Fsm
         MovingPlatform.OnMoved -= OnParentTransformMoved;
         Elevator.OnMoved -= OnParentTransformMoved;
         ReactivePlatform.OnMoved -= OnParentTransformMoved;
+        JetskiFsm.OnMoved -= OnParentTransformMoved;
     }
 }

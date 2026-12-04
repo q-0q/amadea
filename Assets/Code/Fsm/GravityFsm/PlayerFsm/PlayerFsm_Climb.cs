@@ -15,7 +15,6 @@ public partial class PlayerFsm
             .SubstateOf(PlayerFsmState.ForceWallRotation)
             .SubstateOf(PlayerFsmState.DontApplyGustYVelocity)
             .SubstateOf(PlayerFsmState.DontApplyYVelocity)
-            .SubstateOf(GravityFsmState.RespectParentTransform)
             .Permit(GravityFsmTrigger.StartFrameGrounded, PlayerFsmState.Landsquat)
             .PermitIf(PlayerFsmTrigger.FaceOpen, PlayerFsmState.Fall, _ => TimeInCurrentState() > WallsquatMinimumDuration)
             .PermitIf(PlayerFsmTrigger.Jump, PlayerFsmState.Wallstep,

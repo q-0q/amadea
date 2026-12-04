@@ -155,6 +155,31 @@ AnimatorState:
   m_MirrorParameter: MovementMirror
   m_CycleOffsetParameter: MovementCycleOffset
   m_TimeParameter: 
+--- !u!1101 &-8250246938840415862
+AnimatorStateTransition:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_Conditions:
+  - m_ConditionMode: 1
+    m_ConditionEvent: JetskiRide
+    m_EventTreshold: 0
+  m_DstStateMachine: {fileID: 0}
+  m_DstState: {fileID: 6396953728584107826}
+  m_Solo: 0
+  m_Mute: 0
+  m_IsExit: 0
+  serializedVersion: 3
+  m_TransitionDuration: 0.13529423
+  m_TransitionOffset: 0
+  m_ExitTime: 0
+  m_HasExitTime: 0
+  m_HasFixedDuration: 1
+  m_InterruptionSource: 0
+  m_OrderedInterruption: 1
+  m_CanTransitionToSelf: 1
 --- !u!1102 &-8125625402803651178
 AnimatorState:
   serializedVersion: 6
@@ -1778,7 +1803,7 @@ AnimatorStateMachine:
     m_Position: {x: 1150, y: 320, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 7232871293135513425}
-    m_Position: {x: -590, y: 550, z: 0}
+    m_Position: {x: -540, y: 500, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -2647023873988162160}
     m_Position: {x: 370, y: 1130, z: 0}
@@ -1844,16 +1869,16 @@ AnimatorStateMachine:
     m_Position: {x: -10, y: -50, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -1754741340379287719}
-    m_Position: {x: -560, y: 640, z: 0}
+    m_Position: {x: -540, y: 550, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -575841134066947786}
     m_Position: {x: -440, y: 1890, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -7774781646604889870}
-    m_Position: {x: -440, y: 1980, z: 0}
+    m_Position: {x: -440, y: 1940, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -3970410901515544596}
-    m_Position: {x: -440, y: 2050, z: 0}
+    m_Position: {x: -440, y: 1990, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 2988176526866458221}
     m_Position: {x: 360, y: 1190, z: 0}
@@ -1871,16 +1896,19 @@ AnimatorStateMachine:
     m_Position: {x: 570, y: 1690, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -794892800766794744}
-    m_Position: {x: -250, y: 2150, z: 0}
+    m_Position: {x: -210, y: 1890, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -5326548924553735247}
-    m_Position: {x: -150, y: 2210, z: 0}
+    m_Position: {x: -210, y: 1940, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -746317481641313770}
-    m_Position: {x: 100, y: 2200, z: 0}
+    m_Position: {x: -210, y: 1990, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -8522248139740084811}
-    m_Position: {x: 200, y: 2260, z: 0}
+    m_Position: {x: -210, y: 2040, z: 0}
+  - serializedVersion: 1
+    m_State: {fileID: 6396953728584107826}
+    m_Position: {x: -900, y: 740, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: -467869392498190076}
@@ -1953,6 +1981,7 @@ AnimatorStateMachine:
   - {fileID: 5700308574002075411}
   - {fileID: -1177677913420695734}
   - {fileID: -735938911070512309}
+  - {fileID: -8250246938840415862}
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []
@@ -3750,6 +3779,12 @@ AnimatorController:
     m_DefaultInt: 0
     m_DefaultBool: 0
     m_Controller: {fileID: 9100000}
+  - m_Name: JetskiRide
+    m_Type: 9
+    m_DefaultFloat: 0
+    m_DefaultInt: 0
+    m_DefaultBool: 0
+    m_Controller: {fileID: 9100000}
   m_AnimatorLayers:
   - serializedVersion: 5
     m_Name: Base Layer
@@ -5095,6 +5130,33 @@ BlendTree:
   m_UseAutomaticThresholds: 1
   m_NormalizedBlendValues: 0
   m_BlendType: 0
+--- !u!1102 &6396953728584107826
+AnimatorState:
+  serializedVersion: 6
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: JetskiRide
+  m_Speed: 1
+  m_CycleOffset: 0
+  m_Transitions: []
+  m_StateMachineBehaviours: []
+  m_Position: {x: 50, y: 50, z: 0}
+  m_IKOnFeet: 0
+  m_WriteDefaultValues: 1
+  m_Mirror: 0
+  m_SpeedParameterActive: 0
+  m_MirrorParameterActive: 0
+  m_CycleOffsetParameterActive: 0
+  m_TimeParameterActive: 0
+  m_Motion: {fileID: -4233143649426825594, guid: cb4cee4a5b1684c1c8c637f886f2104a,
+    type: 3}
+  m_Tag: 
+  m_SpeedParameter: 
+  m_MirrorParameter: 
+  m_CycleOffsetParameter: 
+  m_TimeParameter: 
 --- !u!1102 &6564040260202834765
 AnimatorState:
   serializedVersion: 6

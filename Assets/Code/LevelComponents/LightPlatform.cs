@@ -32,7 +32,6 @@ public class LightPlatform : MonoBehaviour
 
     private void Update()
     {
-        if (!PlayerFsm.Singleton.Machine.IsInState(GravityFsm.GravityFsmState.RespectParentTransform)) isPlayerParented = false;
         
         if (isPlayerParented) _timeSinceParentParented += Time.deltaTime;
         else

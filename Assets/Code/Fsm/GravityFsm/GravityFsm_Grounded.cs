@@ -44,7 +44,6 @@ public abstract partial class GravityFsm
 
     private void GroundedConfigure()
     {
-        Machine.Configure(GravityFsmState.Grounded)
-            .SubstateOf(GravityFsmState.RespectParentTransform);
+        Machine.Configure(GravityFsmState.Grounded);
     }
 }
