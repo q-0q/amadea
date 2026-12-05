@@ -111,6 +111,7 @@ private void OnPlayerUpdateFinished()
     
     Vector3 up = PlayerFsm.Singleton.GetUpVector();
 
+    
     if (_isGravityGunCoroutineActive)
     {
         var currentShaderValue = Shader.GetGlobalVector("_CameraFollowWorldPosition");
@@ -182,6 +183,13 @@ private void OnPlayerUpdateFinished()
     {
         var slopeOffset = Mathf.Lerp(-1f, 1f, Mathf.InverseLerp(45f, 135f, PlayerFsm.Singleton.GroundForwardSlope)) * 7.5f * PlayerFsm.Singleton.ComputeAllMovementMultipliers();
         newYOffset += slopeOffset;
+    }
+    
+    if (PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.JetskiRide))
+    {
+        xzLerp = 100f;
+        newYOffset = -2f;
+        yLerp = 5f;
     }
     
     if (_isGravityGunCoroutineActive)

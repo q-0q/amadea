@@ -16,10 +16,13 @@ public class DuneController : MonoBehaviour
 
     public static DuneController Singleton;
 
+    private Transform _trail;
+
     private void Awake()
     {
         Singleton = this;
         _renderer = GetComponentInChildren<Renderer>();
+
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

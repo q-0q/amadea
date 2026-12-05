@@ -14,12 +14,15 @@ public partial class JetskiFsm : Fsm
     {
         public static int Idle;
         public static int Skim;
+        public static int Air;
     }
 
     public class JetskiFsmTrigger : FsmTrigger
     {
         public static int Interacted;
         public static int PlayerNullParent;
+        public static int HillCrested;
+        public static int StartFrameOnDune;
     }
 
     protected override void OnAwake()
@@ -27,7 +30,9 @@ public partial class JetskiFsm : Fsm
         base.OnAwake();
 
         _interactable = GetComponentInChildren<Interactable>();
-        
+        _trail = GetComponentInChildren<TrailRenderer>().transform;
+        _trail.SetParent(null);
+        _trailMaterial = _trail.GetComponent<TrailRenderer>().material;
     }
 
     protected override void OnStart()
@@ -51,9 +56,27 @@ public partial class JetskiFsm : Fsm
         {
             SkimOnUpdate();
         }
+        
+        if (Machine.IsInState(JetskiFsmState.Air))
+        {
+            AirOnUpdate();
+        }
+
+        UpdateTrail();
 
     }
-    
+
+    private void UpdateTrail()
+    {
+        var follow = transform.Find("TrailFollow");
+        _trail.position = new Vector3(follow.position.x, 0f, follow.position.z);
+        
+        _trailMaterial.SetFloat("_XScale", DuneController.Singleton.XScale);
+        _trailMaterial.SetFloat("_YScale", DuneController.Singleton.YScale);
+        _trailMaterial.SetFloat("_XSpeed", DuneController.Singleton.XSpeed);
+        _trailMaterial.SetFloat("_YSpeed", DuneController.Singleton.YSpeed);
+        _trailMaterial.SetFloat("_Height", DuneController.Singleton.Height);
+    }
 
 
     private void OnStateChangeCompleted(TriggerParams? triggerParams)
