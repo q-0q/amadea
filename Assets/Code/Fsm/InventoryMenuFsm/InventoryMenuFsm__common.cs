@@ -88,6 +88,11 @@ public partial class InventoryMenuFsm
                 useType = InventoryListItem.UseType.Input;
                 inputAction = "Camera";
             }
+            if (item == "Jetski")
+            {
+                useType = InventoryListItem.UseType.Input;
+                inputAction = "Interact";
+            }
 
             data.Add(new InventoryListItem.InventoryListItemData()
             {

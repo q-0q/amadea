@@ -8,20 +8,27 @@ public partial class JetskiFsm
     {
         base.OnFireTriggers();
 
-
+        
         Vector2 xz = new Vector2(transform.position.x, transform.position.z);
-        DuneController.Singleton.Sample(xz, out var height, out var normal);
+        DuneController.Singleton.Sample(xz, out var height, out var currentNormal);
+        var currentDot = Vector3.Dot(Vector3.ProjectOnPlane(_currentVelocity, Vector3.up), currentNormal.normalized);
 
-        var dot = Vector3.Dot(_currentVelocity, normal);
+        Vector2 newXz = new Vector2(transform.position.x + _currentVelocity.x * Time.deltaTime,
+            transform.position.z + _currentVelocity.z * Time.deltaTime);
+        DuneController.Singleton.Sample(newXz, out var _, out var newNormal);
+        var newDot = Vector3.Dot(Vector3.ProjectOnPlane(_currentVelocity, Vector3.up), newNormal.normalized);
+
+        var dotDelta = newDot - currentDot;
         var speed = _currentVelocity.magnitude;
-        tmp.text = dot.ToString("F2") + "\n" + speed.ToString("F2");
+        
+        tmp.text = dotDelta.ToString("F2") + "\n" + speed.ToString("F2");
+        var heightDelta = height - transform.position.y;
 
-        if (dot > 1f && speed > 50f)
+        if (dotDelta > -0.2f && speed > 20f && heightDelta < 0f)
         {
             Machine.Fire(JetskiFsmTrigger.HillCrested);
         }
-
-        if (transform.position.y - height < 0f)
+        else if (heightDelta > 0f)
         {
             Machine.Fire(JetskiFsmTrigger.StartFrameOnDune);
         }

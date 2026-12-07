@@ -51,6 +51,9 @@ public partial class JetskiFsm : Fsm
     {
         base.OnUpdate();
 
+        var startPosition = transform.position;
+        var startRotation = transform.rotation;
+
 
         if (Machine.IsInState(JetskiFsmState.Skim))
         {
@@ -63,6 +66,11 @@ public partial class JetskiFsm : Fsm
         }
 
         UpdateTrail();
+        
+        
+        var positionDelta = transform.position - startPosition;
+        var rotationDelta = transform.rotation * Quaternion.Inverse(startRotation);
+        OnMoved?.Invoke(transform, Vector3.zero, Quaternion.identity);
 
     }
 

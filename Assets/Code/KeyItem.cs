@@ -193,7 +193,7 @@ public static class KeyItemRegistry
             description = "A Y-shaped, petrified branch of an old, strange tree.\n\nWhen the split ends are held in both hands, the branch appears to point itself towards some unknown destination.",
             MeshGameObject = Resources.Load("Prefab/KeyItems/UrnFragment") as GameObject,
             Sprite = null,
-            GetUseDescription = () => "Reveals nearby fruit pieces (not implemented yet)",
+            GetUseDescription = () => "Reveals nearby fruit pieces (not implemented yet).",
             GetCanUse = () => false,
             onUse = () =>
             {
@@ -270,6 +270,22 @@ public static class KeyItemRegistry
             MeshGameObject = Resources.Load("Prefab/KeyItems/UrnFragment") as GameObject,
             Sprite = null,
             GetUseDescription = () => "Equips the pauldron (not implemented yet)",
+            GetCanUse = () => false,
+            onUse = () =>
+            {
+
+            },
+            GetUseConfirmation = () => ""
+        });
+        
+        
+        KeyItemRegistrations.Add("Jetski", new KeyItemRegistration()
+        {
+            displayName = "Mana Skimmer",
+            description = "An esoteric piece of wearable technology affixed with a matter-loader.\n\nWhen activated, the wristband deploys a Mana Skimmer capable of traversing Mana Waves.",
+            MeshGameObject = Resources.Load("Prefab/KeyItems/UrnFragment") as GameObject,
+            Sprite = null,
+            GetUseDescription = () => "(above Mana Waves) Deploys the Mana Skimmer.",
             GetCanUse = () => false,
             onUse = () =>
             {
