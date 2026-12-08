@@ -22,6 +22,12 @@ public class DiamberCallTrigger : MonoBehaviour
     {
         _triggerProxy.OnTriggerProxyStay += OnTrigger;
         _dialogueController.OnProgressed += OnProgressed;
+        _dialogueController.OnCompleted += OnCompleted;
+    }
+
+    private void OnCompleted()
+    {
+        FMODUnity.RuntimeManager.PlayOneShotAttached("event:/CallAnswered", PlayerFsm.Singleton.gameObject);
     }
 
     private void OnProgressed(int obj)
@@ -34,6 +40,7 @@ public class DiamberCallTrigger : MonoBehaviour
     {
         _triggerProxy.OnTriggerProxyStay -= OnTrigger;
         _dialogueController.OnProgressed -= OnProgressed;
+        _dialogueController.OnCompleted -= OnCompleted;
         
         _eventInstance.stop(STOP_MODE.ALLOWFADEOUT);
     }

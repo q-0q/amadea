@@ -54,6 +54,8 @@ public class TerminalNode : MonoBehaviour
 
     private EventInstance ambientAEventInstance;
     private EventInstance ambientBEventInstance;
+
+    private GameObject _diamberCallObject;
     
 
     private void Awake()
@@ -85,11 +87,53 @@ public class TerminalNode : MonoBehaviour
         
         OnSaveDataUpdated(SaveSystem.LoadCachedSaveData());
         _idTmp.text = GlyphController.TerminalRegistry[metaName].displayId;
-        
-        
-        
-        
-        
+
+
+        _diamberCallObject = null;
+        if (GlyphController.TerminalRegistry[metaName].endCapId != -1 && !SaveSystem.GetTerminalNode(metaName))
+        {
+            var endCapsCompleted = 0;
+            var path = "";
+            foreach (var terminal in SaveSystem.LoadCachedSaveData().terminalNodes)
+            {
+                var data = GlyphController.TerminalRegistry[terminal];
+                if (data.endCapId != -1) endCapsCompleted++;
+            }
+
+            if (endCapsCompleted == 0)
+            {
+                path = "Prefab/DiamberCalls/Endcap1";
+            }
+            
+            if (endCapsCompleted == 1)
+            {
+                path = "Prefab/DiamberCalls/Endcap2";
+            }
+            
+            if (endCapsCompleted == 2)
+            {
+                path = "Prefab/DiamberCalls/Endcap3";
+            }
+            
+            if (endCapsCompleted == 3)
+            {
+                path = "Prefab/DiamberCalls/Endcap4";
+            }
+            
+            if (endCapsCompleted == 4)
+            {
+                path = "Prefab/DiamberCalls/Endcap5";
+            }
+            
+            var obj = Resources.Load(path) as GameObject;
+            _diamberCallObject = Instantiate(obj, _interactable.transform.position, Quaternion.identity);
+            _diamberCallObject.SetActive(false);
+        }
+
+
+
+
+
 
     }
     
@@ -113,7 +157,7 @@ public class TerminalNode : MonoBehaviour
             countString + " in the network."
         };
         
-        if (GlyphController.TerminalRegistry[metaName].isEndCap) primaryTexts.Add("This leyline branch is saturated.");
+        if (GlyphController.TerminalRegistry[metaName].endCapId != -1) primaryTexts.Add("This leyline branch is saturated.");
         
         primaryTexts.Add(lore.Count == 0 ? "No additional data has been logged at this station." : "There are additional logs available on this station.");
         
@@ -283,6 +327,8 @@ public class TerminalNode : MonoBehaviour
 
                 // _visualSplineMaterial.SetFloat("_FillWeight", 1f);
                 // _arc1Renderer.material.SetFloat("_GlowWeight", 1f);
+                
+                if (_diamberCallObject != null) _diamberCallObject.SetActive(true);
             }
             
             

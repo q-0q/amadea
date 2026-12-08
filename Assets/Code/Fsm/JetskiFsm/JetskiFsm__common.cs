@@ -21,7 +21,7 @@ public partial class JetskiFsm
     public TextMeshProUGUI tmp;
 
     
-    private Vector3 _airEntryUp;
+    private Vector3 _stateEntryUp;
 
     private Transform _trail;
     private Material _trailMaterial;
@@ -81,17 +81,12 @@ public partial class JetskiFsm
 
 
         var desiredVelocity = _currentVelocity;
-        var gravityVelocity = Vector3.down * 80f;
-        desiredVelocity += gravityVelocity;
-        var acceleration = 0.5f;
-
-        _currentVelocity = Vector3.Lerp(_currentVelocity, desiredVelocity, acceleration * Time.deltaTime);
+        _currentVelocity = new Vector3(desiredVelocity.x, Mathf.Lerp(_currentVelocity.y, -35f, Time.deltaTime * 5f), desiredVelocity.z);
         transform.position = transform.position + _currentVelocity * Time.deltaTime;
         
         
         // rotation
-        var duneAlignmentRate = 1f;
-        var newUp = Vector3.Lerp(_airEntryUp, Vector3.ProjectOnPlane(transform.forward, Vector3.up) + Vector3.up, Mathf.InverseLerp(0, 1.75f, TimeInCurrentState()));
+        var newUp = Vector3.Lerp(_stateEntryUp, Vector3.ProjectOnPlane(transform.forward, Vector3.up) + Vector3.up, Mathf.InverseLerp(0, 1.5f, TimeInCurrentState()));
         
         var inputVector3 = PlayerFsm.Singleton.GetInputMovementVector3();
         var normalProjectedForward = Vector3.ProjectOnPlane(transform.forward, newUp);
@@ -107,12 +102,35 @@ public partial class JetskiFsm
             Vector3.RotateTowards(normalProjectedForward, normalProjectedInput, steeringRate * Time.deltaTime, 10f);
         
         transform.rotation = Quaternion.LookRotation(newForward, newUp);
-        PlayerFsm.Singleton.transform.position = transform.TransformPoint(playerLocalPos);
+
+    }
+    
+    private void DiveOnUpdate()
+    {
+
+        var xz = new Vector2(transform.position.x, transform.position.z);
+        DuneController.Singleton.Sample(xz, out var height, out var normal);
+
+        var inputVector3 = PlayerFsm.Singleton.GetInputMovementVector3();
+        if (inputVector3.magnitude < PlayerFsm.InputMagnitudeThreshhold) inputVector3 = transform.forward;
+        inputVector3 = Vector3.ProjectOnPlane(inputVector3, Vector3.up).normalized;
+        var projectedDesiredVelocity = (inputVector3 * 70f);
+        var projectedCurrentVelocity = Vector3.ProjectOnPlane(_currentVelocity, Vector3.up);
+        
+        var newProjectedCurrentVelocity = Vector3.RotateTowards(projectedCurrentVelocity, projectedDesiredVelocity,
+            Time.deltaTime * 5f, 10f);
+        
+        _currentVelocity = new Vector3(newProjectedCurrentVelocity.x, Mathf.Lerp(_currentVelocity.y, 35f, Time.deltaTime * 5f), newProjectedCurrentVelocity.z);
+        
+        transform.position = transform.position + _currentVelocity * Time.deltaTime;
+        var up = normal;
+        transform.rotation = Quaternion.Lerp(transform.rotation, Quaternion.LookRotation(_currentVelocity, up), Time.deltaTime * 10f);
     }
 
     private void OnInteracted()
     {
         Machine.Fire(JetskiFsmTrigger.Interacted);
+        
     }
 
     private void OnPlayerParentChanged(Transform arg1, float arg2, float arg3)

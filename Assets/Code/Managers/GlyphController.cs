@@ -22,7 +22,7 @@ public class GlyphController : MonoBehaviour
         public float mapSplineEndT;
         public List<string> writeAdditionalKeys = new List<string>();
         public bool contributeToCount = true;
-        public bool isEndCap = false;
+        public int endCapId = -1;
     }
 
     public static readonly Dictionary<string, TerminalData> TerminalRegistry = new()
@@ -135,7 +135,7 @@ public class GlyphController : MonoBehaviour
                 mapSplineStartT = 0.8f,
                 mapSplineEndT = 1f,
                 contributeToCount = true,
-                isEndCap = true
+                endCapId = 0
                 
             } 
         },
@@ -148,8 +148,7 @@ public class GlyphController : MonoBehaviour
                 mapSplineId = 2,
                 mapSplineStartT = 0.6f,
                 mapSplineEndT = 1f,
-                contributeToCount = true,
-                isEndCap = false
+                contributeToCount = true
                 
             } 
         },
@@ -161,8 +160,7 @@ public class GlyphController : MonoBehaviour
                 mapSplineId = 3,
                 mapSplineStartT = 0f,
                 mapSplineEndT = 0.2f,
-                contributeToCount = false,
-                isEndCap = false
+                contributeToCount = false
             } 
         },
         
@@ -173,8 +171,7 @@ public class GlyphController : MonoBehaviour
                 mapSplineId = 5,
                 mapSplineStartT = 0f,
                 mapSplineEndT = 0.4f,
-                contributeToCount = false,
-                isEndCap = false
+                contributeToCount = false
             } 
         },
         
@@ -187,7 +184,8 @@ public class GlyphController : MonoBehaviour
                 mapSplineStartT = 0.4f,
                 mapSplineEndT = 0.8f,
                 contributeToCount = true,
-                isEndCap = false
+                
+                
             } 
         }
     };
@@ -278,11 +276,11 @@ public class GlyphController : MonoBehaviour
         }
         
         
-        UpdateSplineRenderers();
+        UpdateGlyphController();
 
     }
 
-    private void UpdateSplineRenderers()
+    private void UpdateGlyphController()
     {
 
 
@@ -295,6 +293,11 @@ public class GlyphController : MonoBehaviour
                 if (!SaveSystem.GetTerminalNode(terminalName)) continue;
                 if (terminalData.mapSplineEndT < largestEndT) continue;
                 largestEndT = terminalData.mapSplineEndT;
+
+                if (terminalData.endCapId != -1)
+                {
+                    transform.Find("Endcaps").Find(terminalData.endCapId.ToString()).gameObject.SetActive(true);
+                }
             }
             
             _splines[i].GetComponent<Renderer>().material.SetFloat("_FillWeight", largestEndT);
@@ -314,7 +317,7 @@ public class GlyphController : MonoBehaviour
     private void OnSaveDataUpdated(SaveSystem.SaveData saveData)
     {
         if (saveData.terminalNodes == null) return;
-        UpdateSplineRenderers();
+        UpdateGlyphController();
     }
     
 

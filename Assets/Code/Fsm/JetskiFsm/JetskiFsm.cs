@@ -14,7 +14,9 @@ public partial class JetskiFsm : Fsm
     {
         public static int Idle;
         public static int Skim;
+        public static int SkimAfterDive;
         public static int Air;
+        public static int Dive;
     }
 
     public class JetskiFsmTrigger : FsmTrigger
@@ -22,7 +24,9 @@ public partial class JetskiFsm : Fsm
         public static int Interacted;
         public static int PlayerNullParent;
         public static int HillCrested;
-        public static int StartFrameOnDune;
+        public static int Airborne;
+        public static int Skim;
+        public static int Dive;
     }
 
     protected override void OnAwake()
@@ -64,13 +68,22 @@ public partial class JetskiFsm : Fsm
         {
             AirOnUpdate();
         }
+        
+        if (Machine.IsInState(JetskiFsmState.Dive))
+        {
+            DiveOnUpdate();
+        }
 
         UpdateTrail();
         
         
         var positionDelta = transform.position - startPosition;
         var rotationDelta = transform.rotation * Quaternion.Inverse(startRotation);
-        OnMoved?.Invoke(transform, Vector3.zero, Quaternion.identity);
+        OnMoved?.Invoke(transform, positionDelta, Quaternion.identity);
+        if (!Machine.IsInState(JetskiFsmState.Idle))
+        {
+            PlayerFsm.Singleton.transform.position = transform.TransformPoint(playerLocalPos);
+        }
 
     }
 

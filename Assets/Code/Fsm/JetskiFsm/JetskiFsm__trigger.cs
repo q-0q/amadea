@@ -24,16 +24,29 @@ public partial class JetskiFsm
         tmp.text = dotDelta.ToString("F2") + "\n" + speed.ToString("F2");
         var heightDelta = height - transform.position.y;
 
+        if (heightDelta < 0f)
+        {
+            Machine.Fire(JetskiFsmTrigger.Airborne);
+        }
+        
         if (dotDelta > -0.2f && speed > 20f && heightDelta < 0f)
         {
             Machine.Fire(JetskiFsmTrigger.HillCrested);
         }
         else if (heightDelta > 0f)
         {
-            Machine.Fire(JetskiFsmTrigger.StartFrameOnDune);
+            if (currentDot < 0f && DiveAngleCheck())
+                Machine.Fire(JetskiFsmTrigger.Dive);
+            else
+                Machine.Fire(JetskiFsmTrigger.Skim);
         }
+
+
         
     }
-    
-    
+
+    private bool DiveAngleCheck()
+    {
+        return Vector3.Angle(Vector3.ProjectOnPlane(transform.forward, Vector3.up), Vector3.ProjectOnPlane(_currentVelocity, Vector3.up)) < 25f;
+    }
 }
