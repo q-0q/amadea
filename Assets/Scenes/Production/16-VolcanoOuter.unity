@@ -1299,7 +1299,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FMODSceneRequestor
   musicProgression: 0
   MusicEvent: 0
-  AmbientEvents: 
+  AmbientEvents: 00000000
 --- !u!4 &398346470
 Transform:
   m_ObjectHideFlags: 0
@@ -2087,7 +2087,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 134aa192fbece4505a5d57151f03062d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReverbConfig
-  ReverbType: LargeOutdoors
+  ReverbType: Cave
 --- !u!4 &926324428
 Transform:
   m_ObjectHideFlags: 0
@@ -4918,22 +4918,22 @@ PrefabInstance:
     - target: {fileID: 1055033216548522361, guid: 7ca548f80e0954fd7b1e7beda817b941,
         type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.971532
       objectReference: {fileID: 0}
     - target: {fileID: 1055033216548522361, guid: 7ca548f80e0954fd7b1e7beda817b941,
         type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.23690842
       objectReference: {fileID: 0}
     - target: {fileID: 1055033216548522361, guid: 7ca548f80e0954fd7b1e7beda817b941,
         type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: 0.000000054252606
       objectReference: {fileID: 0}
     - target: {fileID: 1055033216548522361, guid: 7ca548f80e0954fd7b1e7beda817b941,
         type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0.000000032267415
       objectReference: {fileID: 0}
     - target: {fileID: 1126013244206111311, guid: 7ca548f80e0954fd7b1e7beda817b941,
         type: 3}
@@ -7409,7 +7409,7 @@ MonoBehaviour:
   maxInstances: 10000000
   raycastDepth: 500
   raycastOriginYOffset: 1
-  edgeDistance: 3.5
+  edgeDistance: 2
   maxSlope: 60
   yOffset: 0
   scaleRange: {x: 3, y: 5}

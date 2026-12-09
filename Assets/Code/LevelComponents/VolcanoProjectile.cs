@@ -18,6 +18,8 @@ public class VolcanoProjectile : MonoBehaviour
     private float _age;
     private Vector3 _lateralVelocity;
     private CustomPointLight _flash;
+
+    private EventInstance _fallInstance;
     
 
     private CinemachineImpulseSource _impulse;
@@ -33,7 +35,9 @@ public class VolcanoProjectile : MonoBehaviour
         _projectile = transform.Find("Projectile");
         _flash = _projectile.Find("Flash").GetComponent<CustomPointLight>();
         _flash.gameObject.SetActive(false);
-        
+        _fallInstance = FMODUnity.RuntimeManager.CreateInstance("event:/VolcanoFall");
+        FMODUnity.RuntimeManager.AttachInstanceToGameObject(_fallInstance, _projectile.gameObject);
+        // _fallInstance.start();
         
         _impacted = false;
         _rippled = false;
@@ -106,8 +110,9 @@ public class VolcanoProjectile : MonoBehaviour
                     // Fsm.GetEnvironmentalLayermask(),
                     // QueryTriggerInteraction.Ignore)) PlayerFsm.Singleton.InvokePlayerDeath();
         }
+        _fallInstance.stop(STOP_MODE.ALLOWFADEOUT);
         
-        FMODUnity.RuntimeManager.PlayOneShotAttached(FMODUnity.RuntimeManager.PathToEventReference("event:/SentryProjectileRubble"), gameObject);
+        if (toPlayer.magnitude < 90f) FMODUnity.RuntimeManager.PlayOneShotAttached(FMODUnity.RuntimeManager.PathToEventReference("event:/VolcanoRubble"), _projectile.gameObject);
         // FMODUnity.RuntimeManager.PlayOneShotAttached(FMODUnity.RuntimeManager.PathToEventReference("event:/SentryProjectileImpact"), gameObject);
         // _ambientInstance.stop(STOP_MODE.ALLOWFADEOUT);
         // Util.InvokeSphereEffect(_projectile.position - Vector3.up, Vector3.one * 8f, 1.5f, 0.8f, -1f);
@@ -115,5 +120,15 @@ public class VolcanoProjectile : MonoBehaviour
         _flash.gameObject.SetActive(false);
         yield return new WaitForSeconds(1.9f);
         Destroy(gameObject);
+    }
+
+    private void OnEnable()
+    {
+        
+    }
+
+    private void OnDisable()
+    {
+        _fallInstance.stop(STOP_MODE.ALLOWFADEOUT);
     }
 }
