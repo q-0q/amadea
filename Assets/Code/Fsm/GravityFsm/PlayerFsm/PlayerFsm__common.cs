@@ -316,7 +316,8 @@ public partial class PlayerFsm
     private float _timeSinceTinsicaExited;
     private float _timeSinceJumpBufferable;
     private float _timeSinceBridgeBoost;
-    public static event Action<String> OnItemCollected;
+    public static event Action<KeyItemRegistration> OnItemCollected;
+    public static event Action<QuirkRegistration> OnQuirkCollected;
     private CinemachineImpulseSource _impulse;
     private float _timeSinceSkipsquatExited;
     public static event Action OnPlayerDeathGroundImmune;
@@ -1418,19 +1419,23 @@ public partial class PlayerFsm
     public void CollectItem(string id)
     {
         SaveSystem.WriteItem(id);
-        
-        if (!SaveSystem.GetPersistentEventCompleted("item-collected"))
+        OnItemCollected?.Invoke(KeyItemRegistry.KeyItemRegistrations[id]);
+    }
+    
+    public void CollectQuirk(string id)
+    {
+
+        var quirk = new SaveSystem.Quirk()
         {
-            StartCoroutine(Coroutine());
-            IEnumerator Coroutine()
-            {
-                yield return new WaitForSeconds(5.75f);
-                TutorialCanvas.Singleton.ShowTutorialText("Open bag", "Inventory");
-            }
-            SaveSystem.WritePersistentEvent("item-collected");
-        }
+            id = id,
+            isPlaced = false,
+            worldPosition = new[] { 0f, 0f, 0f },
+            forwardDirection = new[] { 0f, 0f, 1f },
+            upDirection = new[] { 0f, 1f, 0f },
+        };
         
-        OnItemCollected?.Invoke(KeyItemRegistry.KeyItemRegistrations[id].displayName);
+        SaveSystem.WriteQuirk(quirk);
+        OnQuirkCollected?.Invoke(QuirkRegistry.QuirkRegistrations[id]);
     }
 
     public void QueueSurge()

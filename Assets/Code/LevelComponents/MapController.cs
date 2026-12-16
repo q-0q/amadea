@@ -89,6 +89,11 @@ public class MapController : MonoBehaviour
         {
             _canvasGroup.alpha = Mathf.Lerp(_canvasGroup.alpha, 1f, Time.deltaTime * 20f);
         }
+
+        if (GetIsOpen())
+        {
+            if (TutorialCanvas.Singleton.GetCurrentAction() == "Map") TutorialCanvas.Singleton.HideTutorialText();
+        }
         
         
         

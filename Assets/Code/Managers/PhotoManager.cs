@@ -89,7 +89,7 @@ public class PhotoManager : MonoBehaviour
         pov.m_VerticalAxis.Value = yaw;
         
         _virtualCamera.m_Lens.FieldOfView = _playerFreeLook.m_Lens.FieldOfView;
-        _virtualCamera.Priority = 50;
+        _virtualCamera.Priority = 1000;
             
         _virtualCamera.UpdateCameraState(Vector3.up, Time.unscaledDeltaTime);
         _currentTranslationVelocity = Vector3.zero;

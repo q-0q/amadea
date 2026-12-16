@@ -24,6 +24,30 @@ public class TutorialCanvas : MonoBehaviour
         Singleton = this;
     }
 
+    private void OnEnable()
+    {
+        // PlayerFsm.OnItemCollected += OnItemCollected;
+    }
+
+    private void OnDisable()
+    {
+        // PlayerFsm.OnItemCollected -= OnItemCollected;
+    }
+
+    private void OnItemCollected(KeyItemRegistration obj)
+    {
+        if (!SaveSystem.GetPersistentEventCompleted("item-collected"))
+        {
+            StartCoroutine(Coroutine());
+            IEnumerator Coroutine()
+            {
+                yield return new WaitForSeconds(5.75f);
+                TutorialCanvas.Singleton.ShowTutorialText("Open bag", "Inventory");
+            }
+            SaveSystem.WritePersistentEvent("item-collected");
+        }
+    }
+
     // Start is called before the first frame update
     void Start()
     {

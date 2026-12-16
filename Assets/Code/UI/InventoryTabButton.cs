@@ -82,7 +82,6 @@ public class InventoryTabButton : MonoBehaviour
 
     private bool TabCondition()
     {
-        if (label == "Movelist") return InventoryMenuFsm.MovelistTabCondition();
         return true;
     }
     

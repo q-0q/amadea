@@ -15,6 +15,8 @@ public class InteractionCanvas : MonoBehaviour
     private string psuedoText;
     private RectTransform rectTransform;
 
+    private Vector3 _baseLocalScale;
+
     private void Awake()
     {
         Singleton = this;
@@ -28,6 +30,7 @@ public class InteractionCanvas : MonoBehaviour
         rectTransform = _tmp.transform.parent.GetComponent<RectTransform>();
         _canvasGroup.alpha = 0;
         psuedo = false;
+        _baseLocalScale = transform.localScale;
     }
 
     // Update is called once per frame
@@ -58,8 +61,11 @@ public class InteractionCanvas : MonoBehaviour
         }
         else
         {
-            _canvasGroup.alpha = Mathf.Lerp(_canvasGroup.alpha, 0, Time.unscaledDeltaTime * 40f);
+            _canvasGroup.alpha = Mathf.Lerp(_canvasGroup.alpha, 0, Time.unscaledDeltaTime * 15f);
         }
+
+        transform.localScale = Vector3.Lerp(_baseLocalScale * 0.75f, _baseLocalScale,
+            Mathf.InverseLerp(0, 1f, _canvasGroup.alpha));
     }
 
     public void SetPsuedoInteractable(string text)

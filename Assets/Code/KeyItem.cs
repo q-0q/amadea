@@ -20,6 +20,20 @@ public class KeyItemRegistration
     public Func<string> GetUseConfirmation = () => "Use this item?";
 }
 
+public class QuirkRegistration
+{
+    public enum HousePlacementType
+    {
+        Wall,
+        Floor
+    }
+    
+    public string displayName;
+    public string description;
+    public string prefabPath;
+    public HousePlacementType placementType;
+}
+
 public static class KeyItemRegistry
 {
     public static readonly Dictionary<string, KeyItemRegistration> KeyItemRegistrations;
@@ -293,7 +307,72 @@ public static class KeyItemRegistry
             },
             GetUseConfirmation = () => ""
         });
+        
+        KeyItemRegistrations.Add("Blanket", new KeyItemRegistration()
+        {
+            displayName = "Worn Blanket",
+            description = "This threadbare blanket was already worn thin from use before it was dropped. Time has left it in a sorry state.",
+            MeshGameObject = Resources.Load("Prefab/KeyItems/UrnFragment") as GameObject,
+            Sprite = null,
+            GetUseDescription = HouseController.QuestItemUseDescription,
+            GetCanUse = () => false,
+            onUse = () =>
+            {
+
+            },
+            GetUseConfirmation = () => ""
+        });
     }
+    
+}
+
+public static class QuirkRegistry
+{
+    public static readonly Dictionary<string, QuirkRegistration> QuirkRegistrations;
+    
+
+    
+
+    static QuirkRegistry()
+    {
+        QuirkRegistrations = new Dictionary<string, QuirkRegistration>();
+        
+        QuirkRegistrations.Add("Shield", new QuirkRegistration()
+        {
+            displayName = "Battered Shield",
+            description = "An old wooden shield.",
+            prefabPath = "Shield",
+            placementType = QuirkRegistration.HousePlacementType.Wall
+            
+        });
+        
+        QuirkRegistrations.Add("CrystalBall", new QuirkRegistration()
+        {
+            displayName = "Crystal Ball",
+            description = "A smooth ball of glassy crystal. Swirling smoke appears to boil within it...",
+            prefabPath = "CrystalBall",
+            placementType = QuirkRegistration.HousePlacementType.Floor
+        });
+        
+        QuirkRegistrations.Add("Rug", new QuirkRegistration()
+        {
+            displayName = "Rug",
+            description = "A bigass rug. What else?",
+            prefabPath = "Rug",
+            placementType = QuirkRegistration.HousePlacementType.Floor
+        });
+        
+        QuirkRegistrations.Add("Deed", new QuirkRegistration()
+        {
+            displayName = "Homestead Deed",
+            description = "An aged paper document in a frame. Some institutions may use this as proof of ownership of a home.",
+            prefabPath = "Shield",
+            placementType = QuirkRegistration.HousePlacementType.Wall
+        });
+        
+        
+    }
+    
 }
 
 

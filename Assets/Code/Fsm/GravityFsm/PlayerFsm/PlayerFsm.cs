@@ -163,6 +163,8 @@ public partial class PlayerFsm : GravityFsm
         
         public static int JetskiRide;
 
+        public static int EditingHouse;
+
 
 
     }
@@ -767,6 +769,11 @@ public partial class PlayerFsm : GravityFsm
         if (Machine.IsInState(PlayerFsmState.JetskiRide))
         {
             JetskiRideOnUpdate();
+        }
+        
+        if (Machine.IsInState(PlayerFsmState.EditingHouse))
+        {
+            EditingHouseOnUpdate();
         }
 
 

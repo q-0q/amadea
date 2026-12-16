@@ -51,6 +51,7 @@ MonoBehaviour:
   - texts:
     - 
     advanceDialogueIndex: 0
+    resetDialogueIndex: 0
     canvasDelayOffset: 0
   DialogueName: Hardlight Lattice
   LookAtOverride: {fileID: 0}
@@ -140,7 +141,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 270d13df34d2848c0adb8295f70d72d9, type: 2}
+  - {fileID: 2100000, guid: 78f8e72f919d54035981ff96b863df3a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

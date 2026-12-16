@@ -18,6 +18,7 @@ public partial class InventoryMenuFsm : Fsm
         public static int Bag;
         public static int UseConfirmation;
         public static int Movelist;
+        public static int Quirks;
     }
 
     public class InventoryMenuFsmTrigger : FsmTrigger
@@ -26,6 +27,7 @@ public partial class InventoryMenuFsm : Fsm
         public static int Opened;
         public static int Bag;
         public static int Movelist;
+        public static int Quirks;
         public static int Use;
         public static int Confirm;
         public static int Back;
@@ -101,9 +103,14 @@ public partial class InventoryMenuFsm : Fsm
                 Cursor.visible = false;  
                 Cursor.lockState = CursorLockMode.Locked;
             }
+            
+            
+            if (TutorialCanvas.Singleton.GetCurrentAction() == "Inventory") TutorialCanvas.Singleton.HideTutorialText();
+            if (TutorialCanvas.Singleton.GetCurrentAction() == "Movelist") TutorialCanvas.Singleton.HideTutorialText();
+            if (TutorialCanvas.Singleton.GetCurrentAction() == "Quirk") TutorialCanvas.Singleton.HideTutorialText();
         }
         
-        if (Machine.IsInState(InventoryMenuFsmState.Bag) || Machine.IsInState(InventoryMenuFsmState.Movelist))
+        if (Machine.IsInState(InventoryMenuFsmState.Bag) || Machine.IsInState(InventoryMenuFsmState.Movelist)  || Machine.IsInState(InventoryMenuFsmState.Quirks))
         {
             _listCanvasGroup.alpha = Mathf.Lerp(_listCanvasGroup.alpha, 1f, Time.deltaTime * 20f);
             _useConfirmationCanvasGroup.alpha = Mathf.Lerp(_useConfirmationCanvasGroup.alpha, 0f, Time.deltaTime * 20f);

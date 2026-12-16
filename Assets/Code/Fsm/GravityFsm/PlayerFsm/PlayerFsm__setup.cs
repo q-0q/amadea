@@ -66,6 +66,7 @@ public partial class PlayerFsm
         TrickConfigure();
         GravityGunConfigure();
         JetskiConfigure();
+        HouseConfigure();
     }
 
     public override void SetupStateMaps()
@@ -203,6 +204,7 @@ public partial class PlayerFsm
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.ChestInteract, "DaisInteract");
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.GenericInteract, "DaisInteract");
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.JetskiRide, "JetskiRide");
+        StateMapConfig.AnimationTrigger.Add(PlayerFsmState.EditingHouse, "IdleLongLoop");
         
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.Tinsica, "Tinsica");
         StateMapConfig.AnimationTrigger.Add(PlayerFsmState.TinsicaJump, "TinsicaJump");

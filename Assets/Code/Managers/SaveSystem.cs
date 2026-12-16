@@ -57,6 +57,16 @@ public class SaveSystem : MonoBehaviour
         public float time;
         public float goldTime;
     }
+    
+    [System.Serializable]
+    public class Quirk
+    {
+        public string id;
+        public bool isPlaced;
+        public float[] worldPosition;
+        public float[] upDirection;
+        public float[] forwardDirection;
+    }
 
     private const bool DeleteOutdatedSaves = true;
 
@@ -69,6 +79,7 @@ public class SaveSystem : MonoBehaviour
         public float playerInGameYAngle;
         public List<string> persistentEvents;
         public List<string> items;
+        public List<Quirk> quirks;
         public List<TrialCompletionEntry> trialCompletions;
         public List<string> lemonCollections;
         public List<string> bells;
@@ -97,6 +108,7 @@ public class SaveSystem : MonoBehaviour
             playerInGamePositionId = "";
             persistentEvents = new List<string>();
             items = new List<string>();
+            quirks = new List<Quirk>();
             trialCompletions = new List<TrialCompletionEntry>();
             lemonCollections = new List<string>();
             bells = new List<string>();
@@ -185,6 +197,44 @@ public class SaveSystem : MonoBehaviour
         if (data.items.Contains(item)) return;
         data.items.Add(item);
         WriteSaveData(data);
+    }
+    
+    public static void WriteQuirk(Quirk quirk)
+    {
+        SaveData data = LoadCachedSaveData();
+        var found = false;
+        foreach (var q in data.quirks)
+        {
+            if (q.id == quirk.id)
+            {
+                found = true;
+                q.isPlaced = quirk.isPlaced;
+                q.worldPosition = quirk.worldPosition;
+                q.forwardDirection = quirk.forwardDirection;
+                q.upDirection = quirk.upDirection;
+                break;
+            }
+        }
+        if (!found) data.quirks.Add(quirk);
+        WriteSaveData(data);
+        
+        print("Wrote quirk");
+    }
+
+    public static bool GetQuirk(string id, out Quirk saveData)
+    {
+        SaveData data = LoadCachedSaveData();
+        foreach (var q in data.quirks)
+        {
+            if (q.id == id)
+            {
+                saveData = q;
+                return true;
+            }
+        }
+
+        saveData = null;
+        return false;
     }
     
     public static void RemoveItem(string item)

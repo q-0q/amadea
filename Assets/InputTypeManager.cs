@@ -74,7 +74,7 @@ public class InputTypeManager : MonoBehaviour
             if (action == "Jump") return kmbJump;
             if (action == "Sprint") return kmbSprint;
             if (action == "Interact") return kmbInteract;
-            if (action == "Inventory" || action == "Movelist") return kmbInventory;
+            if (action == "Inventory" || action == "Movelist"  || action == "Quirk") return kmbInventory;
             if (action == "Map") return kmbMap;
             if (action == "Trick") return kmbTrick;
             if (action == "Camera") return kmbCamera;
@@ -85,7 +85,7 @@ public class InputTypeManager : MonoBehaviour
         if (action == "Jump") return padJump;
         if (action == "Sprint") return padSprint;
         if (action == "Interact") return padInteract;
-        if (action == "Inventory" || action == "Movelist") return padInventory;
+        if (action == "Inventory" || action == "Movelist"  || action == "Quirk") return padInventory;
         if (action == "Map") return padMap;
         if (action == "Trick") return padTrick;
         if (action == "Camera") return padCamera;

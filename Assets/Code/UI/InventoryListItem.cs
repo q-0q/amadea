@@ -13,7 +13,8 @@ public class InventoryListItem : MonoBehaviour
     {
         None,
         Use,
-        Input
+        Input,
+        House
     }
     public class InventoryListItemData
     {

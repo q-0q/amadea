@@ -35,6 +35,7 @@ public partial class PlayerFsm
             .SubstateOf(PlayerFsmState.SentryImmune)
             .OnEntry(_ =>
             {
+                SetParentTransform(null);
                 FMODUnity.RuntimeManager.PlayOneShot(deathFmodEvent);
                 Time.timeScale = 1f;
                 YVelocity = 0;
@@ -122,7 +123,6 @@ public partial class PlayerFsm
             .SubstateOf(PlayerFsmState.SentryImmune)
             .OnEntry(_ =>
             {
-                
                 _timeSinceRespawn = 0;
                 _momentum = 0;
                 LastUpwardsPosition = transform.position;

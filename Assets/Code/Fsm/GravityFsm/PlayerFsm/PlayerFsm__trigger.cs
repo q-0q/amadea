@@ -32,7 +32,8 @@ public partial class PlayerFsm
         
         if (_inputBuffer.IsBuffered("Inventory"))
         {
-            if (SaveSystem.GetAllItems().Count > 0) Machine.Fire(PlayerFsmTrigger.Inventory);
+            var data = SaveSystem.LoadCachedSaveData();
+            Machine.Fire(PlayerFsmTrigger.Inventory);
         }
         
         if (_inputBuffer.IsBuffered("Map"))

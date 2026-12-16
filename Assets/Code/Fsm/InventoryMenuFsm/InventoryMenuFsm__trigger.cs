@@ -41,17 +41,30 @@ public partial class InventoryMenuFsm
     private void OnListItemUsed(InventoryListItem.InventoryListItemData data)
     {
 
-        if (!Machine.IsInState(InventoryMenuFsmState.Bag)) return;
-        
-        var keyItemRegistration = KeyItemRegistry.KeyItemRegistrations[data.id];
-        
-        
-        if (!keyItemRegistration.GetCanUse())
+        if (Machine.IsInState(InventoryMenuFsmState.Bag))
         {
-            _listSelectionUseDescription.transform.DOComplete();
-            _listSelectionUseDescription.transform.DOPunchPosition(Vector3.right * 10f, 0.25f, 30, 1f);
-            return;
+            var keyItemRegistration = KeyItemRegistry.KeyItemRegistrations[data.id];
+            if (!keyItemRegistration.GetCanUse())
+            {
+                _listSelectionUseDescription.transform.DOComplete();
+                _listSelectionUseDescription.transform.DOPunchPosition(Vector3.right * 10f, 0.25f, 30, 1f);
+                return;
+            }
         }
+        
+        if (Machine.IsInState(InventoryMenuFsmState.Quirks))
+        {
+            if (!HouseController.IsPlayerInHouse())
+            {
+                return;
+            }
+
+            if (HouseController.Singleton != null)
+            {
+                HouseController.Singleton.EditQuirk(data.id);
+            }
+        }
+        
         
         Machine.Fire(InventoryMenuFsmTrigger.Use);
     }

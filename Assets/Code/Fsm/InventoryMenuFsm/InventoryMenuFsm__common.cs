@@ -42,6 +42,7 @@ public partial class InventoryMenuFsm
     public GameObject listContentParent;
     
     public GameObject useButton;
+    public GameObject houseButton;
 
     private List<Button> navButtons;
 
@@ -114,11 +115,33 @@ public partial class InventoryMenuFsm
     {
         var data = new List<InventoryListItem.InventoryListItemData>();
         
-        data.Add(new InventoryListItem.InventoryListItemData()
+        
+        // data.Add(new InventoryListItem.InventoryListItemData()
+        // {
+        //     dividerText = "- Basic actions ------------",
+        //     UseType = InventoryListItem.UseType.None
+        // });
+        
+        foreach (var (item, registration) in MovelistRegistry.BasicMovelistRegistrations)
         {
-            dividerText = "<color=#" + MovelistRegistry.TrickColor +  ">- Lotus Forms ------------</color>",
-            UseType = InventoryListItem.UseType.None
-        });
+            data.Add(new InventoryListItem.InventoryListItemData()
+            {
+                description = registration.description,
+                displayName = registration.displayName,
+                id = item,
+                subText = registration.useClause,
+                UseType = InventoryListItem.UseType.Input,
+                dividerText = "",
+                inputAction = registration.useInput,
+            });
+        }
+        
+        
+        // data.Add(new InventoryListItem.InventoryListItemData()
+        // {
+        //     dividerText = "<color=#" + MovelistRegistry.TrickColor +  ">- Lotus Forms ------------</color>",
+        //     UseType = InventoryListItem.UseType.None
+        // });
         
         foreach (var (item, registration) in MovelistRegistry.TrickMovelistRegistrations)
         {
@@ -141,24 +164,27 @@ public partial class InventoryMenuFsm
                 inputAction = registration.useInput,
             });
         }
-        
-        data.Add(new InventoryListItem.InventoryListItemData()
+
+        PopulateListView(data);
+    }
+    
+    private void PopulateQuirksData(SaveSystem.SaveData obj)
+    {
+        var data = new List<InventoryListItem.InventoryListItemData>();
+        foreach (var quirk in obj.quirks)
         {
-            dividerText = "- Basic actions ------------",
-            UseType = InventoryListItem.UseType.None
-        });
-        
-        foreach (var (item, registration) in MovelistRegistry.BasicMovelistRegistrations)
-        {
+            var keyItemRegistration = QuirkRegistry.QuirkRegistrations[quirk.id];
+            var useType = InventoryListItem.UseType.None;
+            var inputAction = "";
+            
             data.Add(new InventoryListItem.InventoryListItemData()
             {
-                description = registration.description,
-                displayName = registration.displayName,
-                id = item,
-                subText = registration.useClause,
-                UseType = InventoryListItem.UseType.Input,
+                description = keyItemRegistration.description,
+                displayName = keyItemRegistration.displayName,
+                id = quirk.id,
+                UseType = InventoryListItem.UseType.House,
                 dividerText = "",
-                inputAction = registration.useInput,
+                inputAction = inputAction,
             });
         }
 
@@ -203,6 +229,7 @@ public partial class InventoryMenuFsm
                 if (!selected)
                 {
                     button.Select();
+                    OnListItemSelected(data[i]);
                     selected = true;
                 }
             }
@@ -226,21 +253,30 @@ public partial class InventoryMenuFsm
     }
     
     private void OnListItemSelected(InventoryListItem.InventoryListItemData data) 
-    {
-        if (data == null)
-        {
-            _listSelection.SetActive(false);
-            return;
-        }
+    { 
         _listSelection.SetActive(true);
         _listSelection.transform.DOComplete();
         _listSelection.transform.DOPunchRotation(Vector3.forward * 2f, 0.15f, 20, 1f);
+        
+        if (data == null)
+        {
+            _listSelectionName.text = "";
+            _listSelectionDescription.text = "";
+            _listSelectionUseDescription.text = "";
+            useButton.gameObject.SetActive(false);
+            useInputImage.gameObject.SetActive(false);
+            _useConfirmationItemName.text = "";
+            _useConfirmation.text = "";
+            _confirmationData = null;
+            return;
+        }
         
         _listSelectionName.text = data.displayName;
         _listSelectionDescription.text = data.description;
         _listSelectionUseDescription.text = data.subText;
 
         useButton.gameObject.SetActive(data.UseType == InventoryListItem.UseType.Use);
+        houseButton.gameObject.SetActive(data.UseType == InventoryListItem.UseType.House && HouseController.IsPlayerInHouse());
         useInputImage.gameObject.SetActive(data.UseType == InventoryListItem.UseType.Input);
         useInputImage.sprite = InputTypeManager.Singleton.GetSpriteForAction(data.inputAction);
         _useConfirmationItemName.text = data.displayName;
@@ -252,8 +288,9 @@ public partial class InventoryMenuFsm
 
     private void OnInventoryTabSelectedMethod(string label)
     {
-        if (label == "Bag") Machine.Fire(InventoryMenuFsmTrigger.Bag);
         if (label == "Movelist") Machine.Fire(InventoryMenuFsmTrigger.Movelist);
+        if (label == "Use") Machine.Fire(InventoryMenuFsmTrigger.Bag);
+        if (label == "Quirks") Machine.Fire(InventoryMenuFsmTrigger.Quirks);
     }
 
     public void OnUseConfirmation()
@@ -279,4 +316,5 @@ public partial class InventoryMenuFsm
     {
         
     }
+    
 }
