@@ -76,8 +76,18 @@ public partial class PlayerFsm
             })
             .OnExit(_ =>
             {
-                _momentum = MaxMomentum;
-                isSprinting = true;
+
+                if (GetInputMovementVector2().magnitude > InputMagnitudeThreshhold)
+                { 
+                    _momentum = MaxMomentum; 
+                    isSprinting = true;
+                }
+                else
+                {
+                    _momentum = 5f;
+                    isSprinting = false;
+                }
+                
                 _timeSinceSkipsquatExited = 0f;
                 
                 // var originYOffset = -0.1f;

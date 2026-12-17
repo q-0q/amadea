@@ -149,17 +149,8 @@ private void OnPlayerUpdateFinished()
     var xzLerp = 100f;
     var newYOffset = 0f;
     
-    if (PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.Slide) || PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.FallAfterSlideLateral))
-    {
-        newYOffset = -5f;
-    }
     
-    if (PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.RopeSwing) || PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.RopeSwingHoming))
-    {
-        yLerp *= 0.15f;
-        xzLerp *= 0.15f;
-        newYOffset = -1f;
-    }
+
     
     if (PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.SurgeDash))
     {
@@ -167,10 +158,31 @@ private void OnPlayerUpdateFinished()
     }
 
     var playerYVelocity = PlayerFsm.Singleton.GetYVelocity();
+    
+    
+
+    
+    
     if (PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.Updraft))
     {
         yLerp *= 2f;
         newYOffset = Mathf.Lerp(-4f, 0f, Mathf.InverseLerp(-30f, 10f, playerYVelocity));
+    }
+    else  if (PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.RopeSwing) || PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.RopeSwingHoming))
+    {
+        yLerp *= 0.15f;
+        xzLerp *= 0.15f;
+        newYOffset = -1f;
+    }
+    else if (PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.Landable))
+    {
+        if (!Physics.Raycast(PlayerFsm.Singleton.transform.position, Vector3.down, out var hit, 8f,
+                Fsm.GetEnvironmentalLayermask(), QueryTriggerInteraction.Ignore))
+        {
+            yLerp *= 2f;
+            newYOffset = Mathf.Lerp(0f, -5f, Mathf.InverseLerp(0f, 0.25f, PlayerFsm.Singleton.TimeInCurrentState()));
+        }
+        
     }
     
     if (PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.MinorLeylineStartup) || PlayerFsm.Singleton.Machine.IsInState(PlayerFsm.PlayerFsmState.MinorLeylineActive))
@@ -197,7 +209,7 @@ private void OnPlayerUpdateFinished()
         newYOffset = -2f;
     }
 
-    yLerp = Mathf.Lerp(yLerp, yLerp * 10f, Mathf.InverseLerp(-5f, -15f, playerYVelocity));
+    yLerp = Mathf.Lerp(yLerp, yLerp * 15f, Mathf.InverseLerp(-5f, -15f, playerYVelocity));
     _currentYOffset = Mathf.Lerp(_currentYOffset, newYOffset, Time.deltaTime * 2f);
     
     // Apply offset along the custom up vector instead of Vector3.up

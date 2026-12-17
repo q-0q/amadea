@@ -254,6 +254,7 @@ public partial class InventoryMenuFsm
     
     private void OnListItemSelected(InventoryListItem.InventoryListItemData data) 
     { 
+        FMODUnity.RuntimeManager.PlayOneShotAttached("event:/InventoryNav", gameObject);
         _listSelection.SetActive(true);
         _listSelection.transform.DOComplete();
         _listSelection.transform.DOPunchRotation(Vector3.forward * 2f, 0.15f, 20, 1f);

@@ -22,7 +22,8 @@ public class FMODSceneManager : MonoBehaviour
         Cave,
         Tech,
         Deep,
-        Storm
+        Storm,
+        StormFar
     }
     
     private static Dictionary<MusicEvent, EventInstance> _musicInstances;
@@ -70,6 +71,7 @@ public class FMODSceneManager : MonoBehaviour
             [AmbientEvent.Tech] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/TechAmbience")),
             [AmbientEvent.Deep] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/DeepAmbience")),
             [AmbientEvent.Storm] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/StormAmbience")),
+            [AmbientEvent.StormFar] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/StormFarAmbience")),
         };
 
         _reverbControllerInstance =

@@ -24,6 +24,8 @@ public partial class InventoryMenuFsm
         
                 Cursor.visible = false;
                 Cursor.lockState = CursorLockMode.Locked;
+                
+                FMODUnity.RuntimeManager.PlayOneShotAttached("event:/InventoryClose", gameObject);
         
                 EventSystem.current.SetSelectedGameObject(null);
             });
@@ -37,6 +39,7 @@ public partial class InventoryMenuFsm
                 _useConfirmationCanvasGroup.blocksRaycasts = false;
                 _useConfirmationCanvasGroup.alpha = 0;
 
+                FMODUnity.RuntimeManager.PlayOneShotAttached("event:/InventoryOpen", gameObject);
                 
                 
                 if (TutorialCanvas.Singleton.GetCurrentAction() == "Inventory") TutorialCanvas.Singleton.HideTutorialText();
