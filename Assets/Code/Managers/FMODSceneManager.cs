@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using FMOD.Studio;
 using FMODUnity;
@@ -14,6 +15,7 @@ public class FMODSceneManager : MonoBehaviour
         Glyph,
         Steppe,
         Ouro,
+        CultCamp
     }
 
     public enum AmbientEvent
@@ -25,11 +27,19 @@ public class FMODSceneManager : MonoBehaviour
         Storm,
         StormFar
     }
+
+    public enum SubMusicEvent
+    {
+        Off,
+        Trial
+    }
     
     private static Dictionary<MusicEvent, EventInstance> _musicInstances;
     private static Dictionary<AmbientEvent, EventInstance> _ambientInstances;
+    private static Dictionary<SubMusicEvent, EventInstance> _subMusicInstances;
     
     private static FMODSceneManager _singleton;
+    private bool _isSubMusicActive;
     public static FMODSceneManager Singleton
     {
         get
@@ -62,6 +72,7 @@ public class FMODSceneManager : MonoBehaviour
             [MusicEvent.Glyph] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/M_Glyph")),
             [MusicEvent.Steppe] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/M_Steppe")),
             [MusicEvent.Ouro] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/M_Ouro")),
+            [MusicEvent.CultCamp] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/M_CultCamp")),
         };
         
         _ambientInstances = new Dictionary<AmbientEvent, EventInstance>
@@ -73,12 +84,29 @@ public class FMODSceneManager : MonoBehaviour
             [AmbientEvent.Storm] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/StormAmbience")),
             [AmbientEvent.StormFar] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/StormFarAmbience")),
         };
+        
+        _subMusicInstances = new Dictionary<SubMusicEvent, EventInstance>
+        {
+            [SubMusicEvent.Trial] = RuntimeManager.CreateInstance(FMODUnity.RuntimeManager.PathToEventReference("event:/M_Trial")),
+        };
+        
 
         _reverbControllerInstance =
             FMODUnity.RuntimeManager.CreateInstance(
                 FMODUnity.RuntimeManager.PathToEventReference("event:/SYS_ReverbController"));
 
         _reverbControllerInstance.start();
+        
+        SetSubMusicEvent(SubMusicEvent.Off);
+        FMODUnity.RuntimeManager.StudioSystem.setParameterByName("SubMusicWeight", 0);
+        _isSubMusicActive = false;
+    }
+
+    private void Update()
+    {
+        FMODUnity.RuntimeManager.StudioSystem.getParameterByName("SubMusicWeight", out float currentSubMusicWeight);
+        var newSubMusicWeight = Mathf.Lerp(currentSubMusicWeight, _isSubMusicActive ? 1f : 0f, Time.deltaTime * 2f);
+        FMODUnity.RuntimeManager.StudioSystem.setParameterByName("SubMusicWeight", newSubMusicWeight);
     }
 
 
@@ -128,7 +156,6 @@ public class FMODSceneManager : MonoBehaviour
             if (PlaybackState(instance) == PLAYBACK_STATE.PLAYING) continue;
             instance.start();
             FMODUnity.RuntimeManager.StudioSystem.setParameterByName("MusicProgression", musicProgression);
-            print("set: 0");
         }
     }
     
@@ -160,6 +187,46 @@ public class FMODSceneManager : MonoBehaviour
     {
         return Physics.CheckSphere(PlayerFsm.Singleton.transform.position, 3f,
             LayerMask.GetMask("AudioRequestorMask"));
+    }
+    
+    
+    public void SetSubMusicEvent(SubMusicEvent subMusicEvent)
+    {
+        if (subMusicEvent == SubMusicEvent.Off)
+        {
+            _isSubMusicActive = false;
+            
+            foreach (var (key, instance) in _subMusicInstances)
+            {
+                instance.stop(STOP_MODE.ALLOWFADEOUT);
+            }
+            return;
+        };
+
+        _isSubMusicActive = true;
+        
+        foreach (var (key, instance) in _subMusicInstances)
+        {
+            if (key != subMusicEvent)
+            {
+                instance.stop(STOP_MODE.ALLOWFADEOUT);
+                continue;
+            }
+            
+            if (PlaybackState(instance) == PLAYBACK_STATE.PLAYING) continue;
+            instance.start();
+        }
+    }
+    
+
+    private void OnEnable()
+    {
+        MusicSwapTrigger.OnMusicSwapTrigger += SetMusicEvent;
+    }
+
+    private void OnDisable()
+    {
+        MusicSwapTrigger.OnMusicSwapTrigger -= SetMusicEvent;
     }
 }
 

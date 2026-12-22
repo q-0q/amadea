@@ -85,7 +85,6 @@ public class SaveSystem : MonoBehaviour
         public List<string> bells;
         public int bellCount;
         public int bitCount;
-        public int incenseAmount;
         public int cultLocationCampId;
         public List<string> bitDeposits;
         public List<string> terminalNodes;
@@ -120,7 +119,6 @@ public class SaveSystem : MonoBehaviour
             bitCount = 0;
             bellCount = 0;
             playTime = 0;
-            incenseAmount = 0;
             cultLocationCampId = 0;
             bitDeposits = new List<string>();
             tricks = new List<string>();
@@ -346,19 +344,6 @@ public class SaveSystem : MonoBehaviour
         SaveData data = LoadCachedSaveData();
         data.bitCount -= amount;
         Singleton._cachedSaveData = data;
-    }
-    
-    public static void AddIncenseAmount(int amount)
-    {
-        SaveData data = LoadCachedSaveData();
-        data.incenseAmount += amount;
-        WriteSaveData(data);
-    }
-    
-    public static int GetIncenseAmount()
-    {
-        SaveData data = LoadCachedSaveData();
-        return data.incenseAmount;
     }
     
     public static void AdvanceCultLocationCampId()

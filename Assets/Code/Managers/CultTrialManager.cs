@@ -1,11 +1,12 @@
 using System;
 using System.Collections;
-using Code.Misc;
 using DG.Tweening;
+using FMOD.Studio;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
+using Util = Code.Misc.Util;
 
 public class CultTrialManager : MonoBehaviour
 {
@@ -58,6 +59,8 @@ public class CultTrialManager : MonoBehaviour
     private bool _timerTicking;
     private float _timer;
 
+    private EventInstance _curseTimeoutInstance;
+
     private void OnEnable()
     {
         PlayerFsm.OnPlayerCultTrialDeath += OnPlayerCultTrialDeath;
@@ -77,6 +80,8 @@ public class CultTrialManager : MonoBehaviour
         _markHudCanvasGroup = transform.Find("Canvas").Find("MarkHud").GetComponent<CanvasGroup>();
         _markHudTmp = _markHudCanvasGroup.transform.Find("Text").GetComponent<TextMeshProUGUI>();
         _timerTmp = _markHudCanvasGroup.transform.Find("Timer").GetComponent<TextMeshProUGUI>();
+
+        _curseTimeoutInstance = FMODUnity.RuntimeManager.CreateInstance("event:/CurseTimeout");
         
         _curseHudTextMaterial = _markHudTmp.fontMaterial;
         _activeFogController = transform.Find("ActiveFogController")
@@ -177,6 +182,12 @@ public class CultTrialManager : MonoBehaviour
 
     public void ReplenishCurseDuration(bool sphereEffect = true)
     {
+        if (isCurseTicking)        
+        { 
+            FMODUnity.RuntimeManager.AttachInstanceToGameObject(_curseTimeoutInstance, gameObject);
+            _curseTimeoutInstance.start();
+        }
+        
         _curseDuration = CurseMaximumDuration;
         _curseHudTextMaterial.SetFloat("_BarAmount", 1f);
         _activeHaloMaterial.SetFloat("_Alpha", 0f);
@@ -220,6 +231,10 @@ public class CultTrialManager : MonoBehaviour
         _curseDuration = CurseMaximumDuration;
         isCurseEnabled = true;
         HudTmpPunchPosition();
+        
+        
+
+
         OnCurseApplied?.Invoke(fsm);
     }
     
@@ -231,11 +246,14 @@ public class CultTrialManager : MonoBehaviour
         _activeHaloMaterial.SetFloat("_Alpha", 0);
         _activeFogController.Color = _activeFogControllerBaseColor;
         _activeFogController.DepthMax = _activeFogControllerDepthMax;
+
         OnCurseRemoved?.Invoke();
     }
 
     public void StartCurseTicking(CultTrialFsm fsm)
     {
+        FMODUnity.RuntimeManager.AttachInstanceToGameObject(_curseTimeoutInstance, gameObject);
+        _curseTimeoutInstance.start();
         isCurseTicking = true;
         OnTrialActive?.Invoke(fsm);
         HudTmpPunchPosition();
@@ -274,6 +292,7 @@ public class CultTrialManager : MonoBehaviour
 
     public void StopTimer()
     {
+        _curseTimeoutInstance.stop(STOP_MODE.ALLOWFADEOUT);
         _timerTicking = false;
     }
 

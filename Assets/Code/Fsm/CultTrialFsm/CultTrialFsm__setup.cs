@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Code.Misc;
+using FMOD.Studio;
 using UnityEngine;
+using Wasp;
+using Util = Code.Misc.Util;
 
 public partial class CultTrialFsm
 {
@@ -37,9 +39,18 @@ public partial class CultTrialFsm
         offset.m_Offset = Vector3.zero;
     }
     
+    private void OnStateChangedCompleted(TriggerParams obj)
+    {
+        print(InheritableEnum.GetFieldNameByValue(Machine.State(), typeof(CultTrialFsm.CultTrialFsmState)));
+    }
+    
     public override void SetupMachine()
     {
+        
+        
         base.SetupMachine();
+        
+        Machine.OnTransitionCompleted(OnStateChangedCompleted);
 
         Machine.Configure(CultTrialFsmState.LockedIdle)
             .Permit(CultTrialFsmTrigger.OnUnlock, CultTrialFsmState.UnlockedIdle)
@@ -73,13 +84,16 @@ public partial class CultTrialFsm
             .PermitIf(CultTrialFsmTrigger.OnInteracted, CultTrialFsmState.RemovingCurse, _ => SaveSystem.GetPersistentEventCompleted(FirstTimeUsePersistentEvent) && CultTrialManager.Singleton.isCurseEnabled, 5)
             .OnEntry(_ =>
             {
+                CultTrialManager.Singleton.isCurseTicking = false;
                 CultTrialManager.Singleton.StopTimer();
                 UpdateInteractable();
+                if (CultTrialManager.Singleton.isCurseEnabled) ResetKeyframes();
             })
             .OnEntryFrom(CultTrialFsmTrigger.OnUnlock, _ =>
             {
                 StartCoroutine(RingLightMultiplierCoroutine());
                 EnableFlames();
+                EnableAmbience();
 
                 IEnumerator RingLightMultiplierCoroutine()
                 {
@@ -99,6 +113,9 @@ public partial class CultTrialFsm
             .PermitIf(FsmTrigger.Timeout, CultTrialFsmState.UnlockedIdle, _ => SaveSystem.GetPersistentEventCompleted(FirstTimeUsePersistentEvent), 2)
             .OnEntry(_ =>
             {
+
+                FMODUnity.RuntimeManager.PlayOneShotAttached("event:/CurseApplied", PlayerFsm.Singleton.gameObject);
+                _lowAmbience.stop(STOP_MODE.ALLOWFADEOUT);
                 
                 SaveSystem.WritePlayerInGamePosition(_interactable.transform.position, "", _startingLine.rotation.eulerAngles.y);
                 CultTrialManager.Singleton.EnableActiveFog();
@@ -108,10 +125,18 @@ public partial class CultTrialFsm
             })
             .OnExit(_ =>
             {
+                
+                FMODSceneManager.Singleton.SetSubMusicEvent(FMODSceneManager.SubMusicEvent.Trial);
                 PlayerFsm.Singleton.Machine.Jump(PlayerFsm.PlayerFsmState.Idle);
-                Util.InvokeSphereEffect(PlayerFsm.Singleton.transform.position + Vector3.up, Vector3.one * 5f, 1.5f, 1f, 0 );
+                // Util.InvokeSphereEffect(PlayerFsm.Singleton.transform.position + Vector3.up, Vector3.one * 5f, 1.5f, 1f, 0 );
                 CultTrialManager.Singleton.EnableCurse(this);
                 CultTrialManager.Singleton.ClearTimer();
+                
+                foreach (var boost in _boosts)
+                {
+                    boost.gameObject.SetActive(true);
+                }
+                
                 // CultTrialManager.Singleton.DisableCurseFog();
                 StartCoroutine(CurseCameraCleanupCoroutine());
             });
@@ -121,6 +146,10 @@ public partial class CultTrialFsm
             .Permit(FsmTrigger.Timeout, CultTrialFsmState.UnlockedIdle)
             .OnEntry(_ =>
             {
+                
+                FMODSceneManager.Singleton.SetSubMusicEvent(FMODSceneManager.SubMusicEvent.Off);
+                EnableAmbience();
+
                 // Util.InvokeSphereEffect(PlayerFsm.Singleton.transform.position + Vector3.up, Vector3.one * 5f, 1.5f, 1f, 0 );
                 SaveSystem.WritePersistentEvent(FirstTimeUsePersistentEvent);
                 SaveSystem.WritePlayerInGamePosition(_interactable.transform.position, "", _startingLine.rotation.eulerAngles.y);
@@ -130,6 +159,12 @@ public partial class CultTrialFsm
             })
             .OnExit(_ =>
             {
+                foreach (var boost in _boosts)
+                {
+                    boost.gameObject.SetActive(false);
+                }
+                
+                
                 PlayerFsm.Singleton.Machine.Jump(PlayerFsm.PlayerFsmState.Idle);
                 StartCoroutine(CurseCameraCleanupCoroutine());
             });
@@ -149,9 +184,12 @@ public partial class CultTrialFsm
             .Permit(CultTrialFsmTrigger.FinalKeyframeTriggered, CultTrialFsmState.Complete)
             .OnEntry(_ =>
             {
+                FMODUnity.RuntimeManager.PlayOneShotAttached("event:/CurseReplenish", PlayerFsm.Singleton.transform.gameObject);
                 CultTrialManager.Singleton.StartTimer();
                 UpdateInteractable();
+                // ResetKeyframes();
                 // PlayerFsm.Singleton.OnCultTrialBoostTrigger();
+                PlayerFsm.Singleton.QueueSurge();
                 _interactable.SetEnabled(false);
                 CultTrialManager.Singleton.StartCurseTicking(this);
                 Util.InvokeSphereEffect(PlayerFsm.Singleton.transform.position + Vector3.up, Vector3.one * 5f, 1.5f, 1f, 0 );
@@ -199,6 +237,13 @@ public partial class CultTrialFsm
             {
                 StartCoroutine(CompletionExplanationListener());
             });
+    }
+
+    private void EnableAmbience()
+    {
+        _lowAmbience.setParameterByName("Unlock", SaveSystem.GetPersistentEventCompleted(metaName + "-unlocked") ? 1f : 0f);
+        FMODUnity.RuntimeManager.AttachInstanceToGameObject(_lowAmbience, _startingLine);
+        _lowAmbience.start();
     }
 
     public override void SetupStateMaps()

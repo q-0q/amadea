@@ -6,6 +6,7 @@ using Cinemachine;
 using Code.Fsm.TrialCollectibleFSM;
 using Code.Misc;
 using Code.TriggerParams;
+using FMOD.Studio;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -17,6 +18,8 @@ public partial class CultTrialFsm
     
     private Interactable _interactable;
     private List<CultTrialKeyframe> _keyframes;
+    public int currentActiveKeyframeIndex;
+    private List<Boost> _boosts;
 
     private DialogueController _dialogueNoItem;
     private DialogueController _dialogueItem;
@@ -35,6 +38,8 @@ public partial class CultTrialFsm
 
     private CustomFogController _activeFogController;
 
+    private EventInstance _lowAmbience;
+
 
     private void UpdateKeyframes()
     {
@@ -42,8 +47,20 @@ public partial class CultTrialFsm
         for (int i = 0; i < _keyframes.Count; i++)
         {
             _keyframes[i].isFinalKeyframe = i == _keyframes.Count - 1;
+            _keyframes[i].Deactivate();
         }
+        
         AlignStartingPosition();
+    }
+
+    private void ResetKeyframes()
+    {
+        for (int i = 0; i < _keyframes.Count; i++)
+        {
+            if (i == 0) _keyframes[i].Activate();
+            else _keyframes[i].Deactivate();
+        }
+        SetCurrentKeyframe(0);
     }
 
     private void AlignStartingPosition()
@@ -76,6 +93,7 @@ public partial class CultTrialFsm
         Machine.Jump(CultTrialFsmState.UnlockedIdle);
         _startingLineBaseMaterial.SetFloat("_RingMultiplier", 1f);
         EnableFlames();
+        _lowAmbience.setParameterByName("Unlock", 1f);
     }
 
     private void EnableFlames()
@@ -96,6 +114,7 @@ public partial class CultTrialFsm
             yield return new WaitForSeconds(delay);
             light.GetComponent<ParticleSystem>().Play();
             light.enabled = true;
+            FMODUnity.RuntimeManager.PlayOneShotAttached("event:/TalismanSpawn", light.gameObject);
             yield return null;
         }
     }
@@ -110,5 +129,11 @@ public partial class CultTrialFsm
         if (!SaveSystem.GetPersistentEventCompleted(metaName+"-unlocked")) return;
         if (!SaveSystem.GetPersistentEventCompleted(FirstTimeUsePersistentEvent)) return;
         _interactable.text = CultTrialManager.Singleton.isCurseEnabled ? "Dispel" : "Accept";
+    }
+
+    public void SetCurrentKeyframe(int index)
+    {
+        currentActiveKeyframeIndex = index;
+        _keyframes[currentActiveKeyframeIndex].Activate();
     }
 }

@@ -288,6 +288,7 @@ public partial class PlayerFsm
     private EventInstance freezeFmodInstance;
     private EventInstance respawnAmbientInstance;
     private EventInstance floatAmbientInstance;
+    private EventInstance surgeQueueInstance;
     
     
     
@@ -1065,9 +1066,9 @@ public partial class PlayerFsm
 
     private void UpdateFmodWindRushAmount()
     {
-        if (_isSurging && _timeSinceSurgeStarted > 0.175f)
+        if (_isSurging && _timeSinceSurgeStarted > 0)
         { 
-            _desiredWindRushFmodAmount = Mathf.Lerp(1f, 0.5f, Mathf.InverseLerp(2f, 4.5f, _timeSinceSurgeStarted));
+            _desiredWindRushFmodAmount = Mathf.Lerp(1f, 0.25f, Mathf.InverseLerp(0.25f, 1.5f, _timeSinceSurgeStarted));
         }
         else if (_timeSinceBridgeBoost < 1f)
         { 
@@ -1141,8 +1142,9 @@ public partial class PlayerFsm
         if (Physics.CheckSphere(transform.position, 1f, LayerMask.GetMask("DeathColliderMask"), QueryTriggerInteraction.Collide)) return;
         if (CultTrialManager.Singleton.isCurseEnabled)
         {
-            CultTrialManager.Singleton.ReplenishCurseDuration(false);
             CultTrialManager.Singleton.isCurseTicking = false;
+            CultTrialManager.Singleton.StopTimer();
+            CultTrialManager.Singleton.ReplenishCurseDuration(false);
             // SetPositionFromSaveData();
             // Machine.Jump(PlayerFsm.PlayerFsmState.HardLand);
             // OnPlayerCultTrialDeath?.Invoke();
@@ -1444,6 +1446,8 @@ public partial class PlayerFsm
         _timeSinceSurgeQueued = 0;
         Shader.SetGlobalFloat("_PlayerTintWeight", 1f);
         Shader.SetGlobalColor("_PlayerTintColor", Color.white);
+        FMODUnity.RuntimeManager.AttachInstanceToGameObject(surgeQueueInstance, gameObject);
+        surgeQueueInstance.start();
     }
 
     private void HandleSurge()
@@ -1453,9 +1457,11 @@ public partial class PlayerFsm
         _timeSinceSurgeQueued += Time.deltaTime;
         _timeSinceBridgeBoost += Time.deltaTime;
         if (!_isSurgeQueued && !_isSurging) return;
-        if (_isSurgeQueued && _timeSinceSurgeQueued > 0.15f && 
+        if (_isSurgeQueued && _timeSinceSurgeQueued > 0.35f && 
             !Machine.IsInState(PlayerFsmState.Tinsica) &&
             !(Machine.IsInState(PlayerFsmState.TinsicaJump) && TimeInCurrentState() < 0.5f) && 
+            !(Machine.IsInState(PlayerFsmState.DolphinA)) &&
+            !(Machine.IsInState(PlayerFsmState.DolphinB) && TimeInCurrentState() < 0.5f) &&
             !(Machine.IsInState(PlayerFsmState.Dashsquat)) && 
             !(Machine.IsInState(PlayerFsmState.Dash) ) && 
             !(Machine.IsInState(PlayerFsmState.FallAfterDash) && TimeInCurrentState() < 0.25f) && 

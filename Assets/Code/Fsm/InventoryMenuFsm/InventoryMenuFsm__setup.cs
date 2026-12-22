@@ -16,7 +16,11 @@ public partial class InventoryMenuFsm
             .PermitIf(InventoryMenuFsmTrigger.Opened, InventoryMenuFsmState.Bag, _ =>
                 (TutorialCanvas.Singleton.GetCurrentAction() == "Inventory" && TutorialCanvas.Singleton.IsOpen()) || KeyItemCanvas.Singleton.IsUsePromptActive(), 1)
             .PermitIf(InventoryMenuFsmTrigger.Opened, InventoryMenuFsmState.Movelist, _ => true)
-            .OnEntryFrom(InventoryMenuFsmTrigger.Closed, _ =>
+            .OnEntryFrom(InventoryMenuFsmTrigger.Use, _  =>
+            {
+                KeyItemRegistry.KeyItemRegistrations[_confirmationData.id].onUse();
+            })
+            .OnEntry(_ =>
             {
                 _canvasGroup.blocksRaycasts = false;
                 _listCanvasGroup.blocksRaycasts = false;
@@ -26,8 +30,8 @@ public partial class InventoryMenuFsm
                 Cursor.lockState = CursorLockMode.Locked;
                 
                 FMODUnity.RuntimeManager.PlayOneShotAttached("event:/InventoryClose", gameObject);
-        
-                EventSystem.current.SetSelectedGameObject(null);
+
+                StartCoroutine(DelayedClearSelect());
             });
         
         Machine.Configure(InventoryMenuFsmState.Open)
@@ -83,7 +87,7 @@ public partial class InventoryMenuFsm
         
         
         Machine.Configure(InventoryMenuFsmState.Bag)
-            .PermitIf(InventoryMenuFsmTrigger.Use, InventoryMenuFsmState.UseConfirmation, _ => true)
+            .PermitIf(InventoryMenuFsmTrigger.Use, InventoryMenuFsmState.Closed, _ => true)
             .PermitIf(InventoryMenuFsmTrigger.Movelist, InventoryMenuFsmState.Movelist, _ => true)
             .PermitIf(InventoryMenuFsmTrigger.Quirks, InventoryMenuFsmState.Quirks, _ => true)
             .PermitIf(InventoryMenuFsmTrigger.Right, InventoryMenuFsmState.Quirks, _ => true)

@@ -12,10 +12,7 @@ using Util = Code.Misc.Util;
 
 public class CultistIncenseFsm : CultistFsm
 {
-    private const string ItemGivenPersistentEventSuffix = "CultistIncenseGiven";
-    private KeyItem _keyItem;
-    public int incenseAmount = 3;
-    public static event Action<string> OnIncenseGiven;
+    
     public static event Action OnItemGiven;
     
     public class CultistIncenseFsmState : CultistFsmState
@@ -31,10 +28,8 @@ public class CultistIncenseFsm : CultistFsm
     protected override void OnAwake()
     {
         base.OnAwake();
-
-        _keyItem = GetComponentInChildren<KeyItem>();
-        _keyItem.gameObject.SetActive(false);
-        DialogueController.currentDialogueIndex = SaveSystem.GetPersistentEventCompleted(GetItemGivenPersistentEvent()) ? 1 : 0;
+        
+        DialogueController.currentDialogueIndex = SaveSystem.GetAllItems().Contains("IncenseBurner") ? 1 : 0;
         
         robeDetailRenderer.enabled = false;
 
@@ -57,27 +52,14 @@ public class CultistIncenseFsm : CultistFsm
             {
                 DialogueController.currentDialogueIndex = 1;
                 Interactable.SetEnabled(false);
-
-                StartCoroutine(CampId == 0 ? IncenseBurnerCoroutine() : IncenseCoroutine());
-                OnItemGiven?.Invoke();
-
+                StartCoroutine(IncenseBurnerCoroutine());
+                
                 IEnumerator IncenseBurnerCoroutine()
                 {
-                    _keyItem.gameObject.SetActive(true);
                     yield return new WaitForSeconds(0.5f);
-                    _keyItem.OnInteracted();
-                    SaveSystem.AddIncenseAmount(incenseAmount);
-                    SaveSystem.WritePersistentEvent(GetItemGivenPersistentEvent());
-
+                    PlayerFsm.Singleton.CollectItem("IncenseBurner");
                 }
                 
-                IEnumerator IncenseCoroutine()
-                {
-                    yield return new WaitForSeconds(0.5f);
-                    OnIncenseGiven?.Invoke(incenseAmount + " incense cones");
-                    SaveSystem.WritePersistentEvent(GetItemGivenPersistentEvent());
-                    SaveSystem.AddIncenseAmount(incenseAmount);
-                }
             })
             .OnExit(_ =>
             {
@@ -114,11 +96,7 @@ public class CultistIncenseFsm : CultistFsm
     {
         base.OnDialogueCompleted();
         
-        if (!SaveSystem.GetPersistentEventCompleted(GetItemGivenPersistentEvent())) Machine.Jump(CultistFsmState.Give);
+        if (!SaveSystem.GetAllItems().Contains("IncenseBurner")) Machine.Jump(CultistFsmState.Give);
     }
-
-    private string GetItemGivenPersistentEvent()
-    {
-        return ItemGivenPersistentEventSuffix + CampId;
-    }
+    
 }

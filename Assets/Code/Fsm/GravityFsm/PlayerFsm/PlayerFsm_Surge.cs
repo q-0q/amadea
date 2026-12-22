@@ -160,8 +160,10 @@ public partial class PlayerFsm
             })
             .OnEntry(_ =>
             {
+                surgeQueueInstance.stop(STOP_MODE.ALLOWFADEOUT);
                 _playerSurgeHalo.StartBreak();
                 _dashSinceLeavingGround = false;
+                LastUpwardsPosition = transform.position;
                 
                 
                 YVelocity = Mathf.Max(YVelocity, 25f);

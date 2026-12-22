@@ -13,6 +13,7 @@ public class KeyItemRegistration
     public GameObject MeshGameObject;
     public Sprite Sprite;
     public string description;
+    public string extraDescription = ""; // only shown in inventory, not keyitemcanvas
     
     public Func<string> GetUseDescription = () => "It doesn't seem to have much use.";
     public Func<bool> GetCanUse = () => false;
@@ -69,22 +70,20 @@ public static class KeyItemRegistry
         KeyItemRegistrations.Add("IncenseBurner", new KeyItemRegistration()
         {
             displayName = "Incense burner",
-            description = "An ornately constructed censer etched with fine runes. A faint voice seems to whispering from within the cage...\n\nThe Far Cultists claim this can be used to initiate rituals at the \"Far plinths\" located across the Mountain.",
+            description = "An ornately constructed censer etched with fine runes. A faint voice seems to whispering from within the cage...",
+            extraDescription = "\n\nThe Far Cultists claim this can be used to initiate rituals at the \"Far plinths\" located across the Mountain.",
             MeshGameObject = null as GameObject,
             Sprite = null,
             GetUseDescription = () =>
             {
-                var count = SaveSystem.GetIncenseAmount();
                 var nearby = PlayerFsm.Singleton.GetNearbyCultTrial(out var fsm);
-                var cones = count == 1 ? "cone" : "cones";
-                if (count == 0 || nearby && !SaveSystem.GetPersistentEventCompleted(fsm.metaName + "-unlocked")) return count.ToString() + " " + cones + " of incense left.";
-                return count.ToString() + " " + cones + " of incense left, but it wouldn't do anything right now.";
+                if (nearby && !SaveSystem.GetPersistentEventCompleted(fsm.metaName + "-unlocked")) return "Burn a cone of incense.";
+                return "It wouldn't do anything right now.";
             },
             GetCanUse = () =>
             {
-                var count = SaveSystem.GetIncenseAmount();
                 var nearby = PlayerFsm.Singleton.GetNearbyCultTrial(out var fsm);
-                return nearby && count > 0  && !SaveSystem.GetPersistentEventCompleted(fsm.metaName + "-unlocked");
+                return nearby && !SaveSystem.GetPersistentEventCompleted(fsm.metaName + "-unlocked");
             },
             onUse = () =>
             {
@@ -366,6 +365,14 @@ public static class QuirkRegistry
         {
             displayName = "Homestead Deed",
             description = "An aged paper document in a frame. Some institutions may use this as proof of ownership of a home.",
+            prefabPath = "Shield",
+            placementType = QuirkRegistration.HousePlacementType.Wall
+        });
+        
+        QuirkRegistrations.Add("Poster", new QuirkRegistration()
+        {
+            displayName = "Ouro Station Poster",
+            description = "A large paper risograph in a neo-brutalist design advertising Ouro Station and its Hardlight technologies.",
             prefabPath = "Shield",
             placementType = QuirkRegistration.HousePlacementType.Wall
         });

@@ -37,6 +37,8 @@ public class PhotoManager : MonoBehaviour
     public Image hideDisplayImage;
     public Image exitImage;
 
+    private float _timeActive;
+
     private void Awake()
     {
         Singleton = this;
@@ -44,6 +46,7 @@ public class PhotoManager : MonoBehaviour
         _playerInput = GetComponent<PlayerInput>();
         _canvasGroup = GetComponentInChildren<CanvasGroup>();
         _canvasGroup.alpha = 0;
+        _timeActive = 0;
 
     }
 
@@ -57,8 +60,9 @@ public class PhotoManager : MonoBehaviour
     void Update()
     {
         if (!_active) return;
+        _timeActive += Time.unscaledDeltaTime;
 
-        if (_playerInput.actions["Interact"].WasPressedThisFrame()) _isCanvasVisible = !_isCanvasVisible;
+        if (_playerInput.actions["Interact"].WasPressedThisFrame() && _timeActive > 0.25f) _isCanvasVisible = !_isCanvasVisible;
         _canvasGroup.alpha = Mathf.Lerp(_canvasGroup.alpha, _isCanvasVisible ? 1f : 0f, Time.unscaledDeltaTime * 20f);
 
         moveImage.sprite = InputTypeManager.Singleton.GetSpriteForAction("Move");
@@ -98,6 +102,7 @@ public class PhotoManager : MonoBehaviour
         _isCanvasVisible = true;
         var timeScale = ActiveTimescale;
         Time.timeScale = timeScale;
+        _timeActive = 0;
         _active = true;
         OnPhotoModeActivated?.Invoke();
     }

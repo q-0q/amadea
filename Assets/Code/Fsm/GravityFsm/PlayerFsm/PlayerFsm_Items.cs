@@ -65,11 +65,6 @@ public partial class PlayerFsm
                 GetNearbyCultTrial(out var fsm);
                 SaveSystem.WritePersistentEvent(fsm.metaName + "-unlocked");
                 fsm.Unlock();
-                SaveSystem.AddIncenseAmount(-1);
-                if (SaveSystem.GetIncenseAmount() == 0)
-                {
-                    SaveSystem.AdvanceCultLocationCampId();
-                }
             });
         
         Machine.Configure(PlayerFsmState.UseMap)

@@ -28,26 +28,34 @@ namespace Code.Fsm.TrialCollectibleFSM
 
         private void OnEnable()
         {
-            CultTrialManager.OnCurseApplied += OnTrialActive;
+            // CultTrialManager.OnCurseApplied += OnTrialActive;
             _triggerProxy.OnTriggerProxyStay += OnTrigger;
             CultTrialManager.OnCurseRemoved += OnTrialInactive;
         }
 
         private void OnTrigger(Collider obj)
         {
+            
             if (isFinalKeyframe)
             {
                 _ownerFsm.Machine.Fire(CultTrialFsm.CultTrialFsmTrigger.FinalKeyframeTriggered);
+                FMODUnity.RuntimeManager.PlayOneShotAttached("event:/CurseReplenish", PlayerFsm.Singleton.transform.gameObject);
+                FMODUnity.RuntimeManager.PlayOneShotAttached("event:/PlayerComboTrigger", PlayerFsm.Singleton.transform.gameObject);
+                Deactivate();
                 return;
             };
+            
+            FMODUnity.RuntimeManager.PlayOneShotAttached("event:/CurseReplenish", PlayerFsm.Singleton.transform.gameObject);
+            _ownerFsm.SetCurrentKeyframe(_ownerFsm.currentActiveKeyframeIndex +  1);
             // PlayerFsm.Singleton.OnCultTrialBoostTrigger();
+            PlayerFsm.Singleton.QueueSurge();
             CultTrialManager.Singleton.ReplenishCurseDuration();
             Deactivate();
         }
 
         private void OnDisable()
         {
-            CultTrialManager.OnCurseApplied -= OnTrialActive;
+            // CultTrialManager.OnCurseApplied -= OnTrialActive;
             CultTrialManager.OnCurseRemoved -= OnTrialInactive;
             _triggerProxy.OnTriggerProxyStay -= OnTrigger;
         }
@@ -63,7 +71,7 @@ namespace Code.Fsm.TrialCollectibleFSM
             Deactivate();
         }
 
-        private void Deactivate()
+        public void Deactivate()
         {
             
             _triggerProxy.GetComponent<Collider>().enabled = false;
@@ -84,8 +92,8 @@ namespace Code.Fsm.TrialCollectibleFSM
                 _renderer.enabled = false;
             }
         }
-        
-        private void Activate()
+
+        public void Activate()
         {
             _renderer.enabled = true;
             _triggerProxy.GetComponent<Collider>().enabled = true;

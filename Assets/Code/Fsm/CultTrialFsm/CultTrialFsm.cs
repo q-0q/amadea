@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using FMOD.Studio;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -40,15 +42,22 @@ public partial class CultTrialFsm : Fsm
         base.OnAwake();
         _interactable = GetComponentInChildren<Interactable>();
         
-        UpdateKeyframes();
+        
 
         
         UpdateInteractable();
+
+        _lowAmbience = FMODUnity.RuntimeManager.CreateInstance("event:/TrialLowAmbient");
+        _lowAmbience.setParameterByName("Unlock", 0);
+
+        _boosts = GetComponentsInChildren<Boost>().ToList();
+
     }
 
     protected override void OnStart()
     {
         base.OnStart();
+        UpdateKeyframes();
         
         _dialogueNoItem = CultTrialManager.Singleton.dialogueNoItem;
         _dialogueItem = CultTrialManager.Singleton.dialogueItem;
@@ -67,7 +76,14 @@ public partial class CultTrialFsm : Fsm
         _startingLineBaseMaterial = _startingLine.Find("Base").GetComponent<Renderer>().material;
         _gemMaterial = _startingLine.Find("Gem").GetComponent<Renderer>().material;
         
+        EnableAmbience();
+        
         if (SaveSystem.GetPersistentEventCompleted(metaName+"-complete")) _gemMaterial.SetFloat("_Weight_1", 1);
+        
+        foreach (var boost in _boosts)
+        {
+            boost.gameObject.SetActive(false);
+        }
     }
 
     protected override void OnStartComplete()
@@ -95,7 +111,8 @@ public partial class CultTrialFsm : Fsm
         
         if (Machine.IsInState(CultTrialFsmState.Complete))
         {
-            Time.timeScale = Mathf.Lerp(1f, 0.15f, Mathf.InverseLerp(0, 0.2f, TimeInCurrentState()));
+            Time.timeScale = Mathf.Lerp(1f, 0.15f, Mathf.InverseLerp(0, 0.075f, TimeInCurrentState()));
+            Time.timeScale = Mathf.Lerp(Time.timeScale, 1f, Mathf.InverseLerp(0.075f, 0.75f, TimeInCurrentState()));
         }
 
         
@@ -111,6 +128,7 @@ public partial class CultTrialFsm : Fsm
         CultTrialManager.Singleton.dialogueFirstTimeUse4.OnCompleted += OnDialogueCompleted;
         PlayerFsm.OnPlayerCultTrialDeath += OnPlayerCultTrialDeath;
 
+
     }
 
     private void OnDisable()
@@ -122,6 +140,8 @@ public partial class CultTrialFsm : Fsm
         CultTrialManager.Singleton.dialogueFirstTimeUse2.OnCompleted -= OnDialogueCompleted;
         CultTrialManager.Singleton.dialogueFirstTimeUse4.OnCompleted -= OnDialogueCompleted;
         PlayerFsm.OnPlayerCultTrialDeath -= OnPlayerCultTrialDeath;
+        _lowAmbience.stop(STOP_MODE.ALLOWFADEOUT);
+        
     }
 
     private void OnDrawGizmos()

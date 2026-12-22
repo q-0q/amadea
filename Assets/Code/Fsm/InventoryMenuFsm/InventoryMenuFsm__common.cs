@@ -97,7 +97,7 @@ public partial class InventoryMenuFsm
 
             data.Add(new InventoryListItem.InventoryListItemData()
             {
-                description = keyItemRegistration.description,
+                description = keyItemRegistration.description + keyItemRegistration.extraDescription,
                 displayName = keyItemRegistration.displayName,
                 id = item,
                 subText = keyItemRegistration.GetUseDescription(),
@@ -304,6 +304,12 @@ public partial class InventoryMenuFsm
     {
         yield return null;
         selectable.Select();
+    }
+    
+    private IEnumerator DelayedClearSelect()
+    {
+        yield return null;
+        EventSystem.current.SetSelectedGameObject(null);
     }
 
     private void OnPhotoModeActivated()

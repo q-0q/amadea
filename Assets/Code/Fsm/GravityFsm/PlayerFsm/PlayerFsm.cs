@@ -240,6 +240,10 @@ public partial class PlayerFsm : GravityFsm
         
         FMODUnity.RuntimeManager.StudioSystem.setParameterByName("FloatAmount", 0f);
         
+        surgeQueueInstance =
+            FMODUnity.RuntimeManager.CreateInstance(
+                FMODUnity.RuntimeManager.PathToEventReference("event:/SurgeQueue"));
+        
         
 
         Cursor.visible = false;
@@ -830,7 +834,7 @@ public partial class PlayerFsm : GravityFsm
     
     private void OnStateChangedCompleted(TriggerParams obj)
     {
-        print(InheritableEnum.GetFieldNameByValue(Machine.State(), typeof(PlayerFsmState)));
+        // print(InheritableEnum.GetFieldNameByValue(Machine.State(), typeof(PlayerFsmState)));
         var trigger = StateMapConfig.AnimationTrigger.GetStrict(this);
         ReplaceAnimatorTrigger(trigger);
         if (trigger == "GroundMove") Animator.SetTrigger("GroundMoveSteep");

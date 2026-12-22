@@ -331,7 +331,6 @@ protected virtual void OnParentTransformMoved(Transform t, Vector3 positionDelta
     {
         if (parentTransform != t)
         {
-            print("set parent: " + (t == null ? "null" : t.name));
             parentTransform = t;
             OnParentTransformChanged();
         }
